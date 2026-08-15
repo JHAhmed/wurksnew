@@ -6,8 +6,7 @@
 
 <Seo
 	title="Terms and Conditions"
-	description="The terms and conditions covering Wurks Studio's web design and development services: scope, payment, ownership, confidentiality and governing law."
-/>
+	description="The terms and conditions covering Wurks Studio's web design and development services: scope, payment, ownership, confidentiality and governing law." />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Legal</p>
@@ -30,8 +29,7 @@
 					<li>
 						<a
 							href="#{section.id}"
-							class="flex gap-3 text-sm text-ink-muted transition-colors duration-200 ease-out-expo hover:text-violet"
-						>
+							class="flex gap-3 text-sm text-ink-muted transition-colors duration-200 ease-out-expo hover:text-violet">
 							<span class="text-ink-faint tabular-nums">{String(i + 1).padStart(2, '0')}</span>
 							{section.title}
 						</a>
@@ -53,8 +51,7 @@
 				Questions about any of this? Email
 				<a
 					href="mailto:{contact.email}"
-					class="font-medium text-violet underline underline-offset-4"
-				>
+					class="font-medium text-violet underline underline-offset-4">
 					{contact.email}
 				</a>.
 			</p>

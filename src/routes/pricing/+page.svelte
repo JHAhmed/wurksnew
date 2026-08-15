@@ -7,8 +7,7 @@
 
 <Seo
 	title="Pricing"
-	description="What a website costs at Wurks Studio: landing pages from ₹15,000, business websites from ₹45,000, web apps from ₹1,20,000, care plans from ₹5,000 a month."
-/>
+	description="What a website costs at Wurks Studio: landing pages from ₹15,000, business websites from ₹45,000, web apps from ₹1,20,000, care plans from ₹5,000 a month." />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Pricing</p>
@@ -18,8 +17,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		Starting points, not a menu. Every project gets a fixed quote after one conversation. But you
 		shouldn't have to book a call just to find out whether we're in your range.
 	</p>
@@ -33,8 +31,7 @@
 				class={[
 					'flex h-full flex-col rounded-xl border bg-surface p-7 md:p-9',
 					tier.popular ? 'border-ink shadow-subtle' : 'border-line'
-				]}
-			>
+				]}>
 				<!--
 					The flag sits on its own row above the name. Beside it, the longer
 					names and the label fought for the same line and the label wrapped
@@ -65,8 +62,7 @@
 					{#each tier.includes as item (item)}
 						<li class="flex items-start gap-3 text-sm">
 							<span
-								class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-lime text-ink"
-							>
+								class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
 								<Check class="size-2.5" />
 							</span>
 							<span class="text-ink-muted">{item}</span>
@@ -79,8 +75,7 @@
 						href="/start"
 						variant={tier.popular ? 'primary' : 'outline'}
 						class="w-full"
-						badge={tier.popular}
-					>
+						badge={tier.popular}>
 						Start a project
 					</Button>
 				</div>
@@ -92,8 +87,7 @@
 	<div
 		data-reveal
 		{@attach reveal({ y: 18 })}
-		class="mt-4 flex flex-col gap-8 rounded-xl border border-line bg-sunken p-7 md:flex-row md:items-center md:justify-between md:p-10"
-	>
+		class="mt-4 flex flex-col gap-8 rounded-xl border border-line bg-sunken p-7 md:flex-row md:items-center md:justify-between md:p-10">
 		<div class="max-w-xl">
 			<h2 class="text-2xl font-medium">{carePlan.name}</h2>
 			<p class="mt-3 text-ink-muted">{carePlan.description}</p>
@@ -111,8 +105,8 @@
 			<div class="md:text-right">
 				<p class="label">From</p>
 				<p class="mt-2 flex items-baseline gap-1">
-					<span class="text-4xl font-medium tracking-tight tabular-nums">{carePlan.startingAt}</span
-					>
+					<span class="text-4xl font-medium tracking-tight tabular-nums"
+						>{carePlan.startingAt}</span>
 					<span class="text-ink-soft">{carePlan.suffix}</span>
 				</p>
 			</div>
@@ -162,5 +156,4 @@
 
 <CtaBand
 	title="Get a fixed quote."
-	lead="One conversation, then a written proposal with a fixed scope and a fixed price. No obligation, and no pressure if it isn't a fit."
-/>
+	lead="One conversation, then a written proposal with a fixed scope and a fixed price. No obligation, and no pressure if it isn't a fit." />

@@ -59,13 +59,30 @@
 			if (!expander) return;
 			if (stretchAnim?.playState === 'running') return;
 			stretchAnim?.cancel();
+			/*
+				A spring rather than a smooth in-and-out. It springs open past its
+				resting width, wobbles once at full stretch, then contracts with a
+				small undershoot before settling. Two symmetric keyframes and one
+				easing curve read as mechanical, which is what made it look linear.
+			*/
 			stretchAnim = expander.animate(
 				[
-					{ width: 'var(--o-size)' },
-					{ width: 'var(--o-stretch)', offset: 0.5 },
+					{ width: 'var(--o-size)', easing: 'cubic-bezier(0.34, 1.5, 0.5, 1)' },
+					{ width: 'var(--o-stretch)', offset: 0.36, easing: 'cubic-bezier(0.4, 0, 0.5, 1)' },
+					{
+						width: 'calc(var(--o-stretch) * 0.94)',
+						offset: 0.5,
+						easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)'
+					},
+					{ width: 'var(--o-stretch)', offset: 0.62, easing: 'cubic-bezier(0.5, 0, 0.4, 1)' },
+					{
+						width: 'calc(var(--o-size) * 0.95)',
+						offset: 0.88,
+						easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)'
+					},
 					{ width: 'var(--o-size)' }
 				],
-				{ duration: 1600, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' }
+				{ duration: 1500 }
 			);
 		};
 
@@ -116,8 +133,7 @@
 	-->
 	<h1
 		class="no-balance mt-7 text-6xl font-medium uppercase md:mt-9"
-		aria-label="The modern agency redefining digital solutions"
-	>
+		aria-label="The modern agency redefining digital solutions">
 		<span class="block overflow-hidden pb-[0.08em]">
 			<span data-line data-reveal class="block" aria-hidden="true">
 				The <span data-modern class="whitespace-nowrap"
@@ -125,11 +141,10 @@
 						data-expander
 						style="--o-size: 0.78em; --o-stretch: 2.1em"
 						class="mx-[0.02em] inline-block h-[0.72em] w-[var(--o-size)] rounded-full border-[0.085em] border-current align-baseline"
-					></span>DERN</span
-				>
+					></span
+					>DERN</span>
 				<Sparkle
-					class="inline-block size-[0.42em] animate-[spin_10s_linear_infinite] align-[0.12em] text-violet"
-				/>
+					class="inline-block size-[0.42em] animate-[spin_10s_linear_infinite] align-[0.12em] text-violet" />
 			</span>
 		</span>
 

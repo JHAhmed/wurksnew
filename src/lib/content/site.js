@@ -19,7 +19,7 @@ export const contact = {
 	phoneDisplay: '+91 93426 01256',
 	phone: '+919342601256',
 	whatsapp:
-		'https://api.wa.me/919342601256?text=Hi%20Wurks%20Studio%2C%20I%27d%20like%20to%20talk%20about%20a%20project.',
+		'https://wa.me/919342601256?text=Hi%20Wurks%20Studio%2C%20I%27d%20like%20to%20talk%20about%20a%20project.',
 	linkedin: 'https://www.linkedin.com/company/wurks-studio',
 	// Set the expectation explicitly. It is one of the strongest trust signals a
 	// small studio has, and it costs nothing to honour.

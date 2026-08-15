@@ -32,17 +32,14 @@
 		0,
 		110
 	)}… From {service.startingAt}{service.priceSuffix ?? ''}."
-	{jsonLd}
-/>
+	{jsonLd} />
 
 <section class="shell pb-14 md:pb-20">
 	<a
 		href="/services"
-		class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 ease-out-expo hover:text-ink"
-	>
+		class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 ease-out-expo hover:text-ink">
 		<ArrowRight
-			class="size-3 rotate-180 transition-transform duration-200 ease-out-expo group-hover:-translate-x-1"
-		/>
+			class="size-3 rotate-180 transition-transform duration-200 ease-out-expo group-hover:-translate-x-1" />
 		All services
 	</a>
 
@@ -55,16 +52,14 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 70 })}
-		class="mt-7 max-w-3xl text-2xl text-ink-muted"
-	>
+		class="mt-7 max-w-3xl text-2xl text-ink-muted">
 		{service.tagline}
 	</p>
 
 	<div
 		data-reveal
 		{@attach reveal({ y: 14, delay: 140 })}
-		class="mt-10 flex flex-wrap items-center gap-3"
-	>
+		class="mt-10 flex flex-wrap items-center gap-3">
 		<Button href="/start" size="lg" badge>Start a project</Button>
 		<Sticker tone="paper" rotate={-2}>
 			From {service.startingAt}{service.priceSuffix ?? ''} · {service.timeline}
@@ -78,8 +73,7 @@
 		<p
 			data-reveal
 			{@attach reveal({ y: 16 })}
-			class="max-w-3xl text-2xl leading-relaxed font-medium text-balance"
-		>
+			class="max-w-3xl text-2xl leading-relaxed font-medium text-balance">
 			{service.intro}
 		</p>
 	</div>
@@ -109,8 +103,7 @@
 				<div data-reveal class="rounded-xl border border-line bg-surface p-6 md:p-7">
 					<div class="flex items-center gap-3">
 						<span
-							class="flex size-6 shrink-0 items-center justify-center rounded-full bg-lime text-ink"
-						>
+							class="flex size-6 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
 							<Check class="size-3.5" />
 						</span>
 						<h3 class="text-lg font-medium">{item.title}</h3>
@@ -152,8 +145,7 @@
 					href={contact.whatsapp}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="font-medium text-violet underline underline-offset-4">WhatsApp</a
-				>
+					class="font-medium text-violet underline underline-offset-4">WhatsApp</a>
 				{contact.responseTime}.
 			</p>
 		</div>
@@ -169,17 +161,14 @@
 			<a
 				data-reveal
 				href="/services/{other.slug}"
-				class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-6 transition-[border-color] duration-200 ease-out-expo hover:border-line-strong"
-			>
+				class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-6 transition-[border-color] duration-200 ease-out-expo hover:border-line-strong">
 				<span>
 					<span class="block font-medium">{other.name}</span>
 					<span class="mt-1 block text-sm text-ink-soft"
-						>From {other.startingAt}{other.priceSuffix ?? ''}</span
-					>
+						>From {other.startingAt}{other.priceSuffix ?? ''}</span>
 				</span>
 				<ArrowRight
-					class="size-4 shrink-0 text-ink-soft transition-transform duration-200 ease-out-expo group-hover:translate-x-1"
-				/>
+					class="size-4 shrink-0 text-ink-soft transition-transform duration-200 ease-out-expo group-hover:translate-x-1" />
 			</a>
 		{/each}
 	</div>

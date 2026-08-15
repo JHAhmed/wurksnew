@@ -25,18 +25,15 @@
 				<div class="mt-9 flex flex-col gap-3">
 					<a
 						href="mailto:{contact.email}"
-						class="group inline-flex w-fit items-center gap-2 text-xl font-medium transition-colors duration-200 ease-out-expo hover:text-lime md:text-2xl"
-					>
+						class="group inline-flex w-fit items-center gap-2 text-xl font-medium transition-colors duration-200 ease-out-expo hover:text-lime md:text-2xl">
 						{contact.email}
 						<ArrowUpRight
-							class="size-4 transition-transform duration-200 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1"
-						/>
+							class="size-4 transition-transform duration-200 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1" />
 					</a>
 
 					<a
 						href="tel:{contact.phone}"
-						class="inline-flex w-fit text-lg text-void-muted transition-colors duration-200 ease-out-expo hover:text-void-ink"
-					>
+						class="inline-flex w-fit text-lg text-void-muted transition-colors duration-200 ease-out-expo hover:text-void-ink">
 						{contact.phoneDisplay}
 					</a>
 
@@ -44,8 +41,7 @@
 						href={contact.whatsapp}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="mt-3 inline-flex w-fit items-center gap-2.5 rounded-full border-2 border-whatsapp bg-whatsapp px-5 py-2.5 text-sm font-medium text-white transition-[background-color,color,transform] duration-200 ease-out-expo hover:bg-transparent hover:text-whatsapp active:scale-[0.97]"
-					>
+						class="mt-3 inline-flex w-fit items-center gap-2.5 rounded-full border-2 border-whatsapp bg-whatsapp px-5 py-2.5 text-sm font-medium text-white transition-[background-color,color,transform] duration-200 ease-out-expo hover:bg-transparent hover:text-whatsapp active:scale-[0.97]">
 						<WhatsappLogo class="size-4" />
 						Message on WhatsApp
 					</a>
@@ -56,8 +52,7 @@
 
 			<nav
 				aria-label="Footer"
-				class="grid grid-cols-2 gap-10 border-t border-void-line pt-10 sm:grid-cols-3 lg:gap-14 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16"
-			>
+				class="grid grid-cols-2 gap-10 border-t border-void-line pt-10 sm:grid-cols-3 lg:gap-14 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16">
 				{#each footerNav as column (column.title)}
 					<div>
 						<p class="label text-void-muted">{column.title}</p>
@@ -66,8 +61,7 @@
 								<li>
 									<a
 										href={link.href}
-										class="text-void-ink/85 transition-colors duration-200 ease-out-expo hover:text-lime"
-									>
+										class="text-void-ink/85 transition-colors duration-200 ease-out-expo hover:text-lime">
 										{link.name}
 									</a>
 								</li>
@@ -79,8 +73,7 @@
 		</div>
 
 		<div
-			class="mt-12 flex flex-col gap-5 border-t border-void-line pt-8 text-sm text-void-muted md:flex-row md:items-center md:justify-between"
-		>
+			class="mt-12 flex flex-col gap-5 border-t border-void-line pt-8 text-sm text-void-muted md:flex-row md:items-center md:justify-between">
 			<p>
 				© {year}
 				{site.name}. Design & development studio in {site.locality}, India.
@@ -91,14 +84,12 @@
 					href={contact.linkedin}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="transition-colors duration-200 ease-out-expo hover:text-void-ink"
-				>
+					class="transition-colors duration-200 ease-out-expo hover:text-void-ink">
 					LinkedIn
 				</a>
 				<a
 					href="/legal/terms-and-conditions"
-					class="transition-colors duration-200 ease-out-expo hover:text-void-ink"
-				>
+					class="transition-colors duration-200 ease-out-expo hover:text-void-ink">
 					Terms
 				</a>
 			</div>

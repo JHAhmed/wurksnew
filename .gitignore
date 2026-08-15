@@ -23,6 +23,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 # Agents
+.agents
 .claude
 .github
 .vscode
@@ -33,3 +34,4 @@ old_src/
 Screenshot Blur Effect.png
 Whatsapp Floating Icon.png
 Blank Space - 1x1.png
+skills-lock.json

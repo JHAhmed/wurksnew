@@ -25,8 +25,7 @@
 
 <a
 	href="#main"
-	class="sr-only rounded-full border-2 border-ink bg-lime px-5 py-3 font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
->
+	class="sr-only rounded-full border-2 border-ink bg-lime px-5 py-3 font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]">
 	Skip to content
 </a>
 

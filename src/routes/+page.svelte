@@ -41,8 +41,7 @@
 
 <Seo
 	description="Wurks Studio is a minimalist web design and development studio in Chennai. We build fast, considered websites and web apps. From ₹15,000. See our work."
-	{jsonLd}
-/>
+	{jsonLd} />
 
 <Hero />
 
@@ -64,8 +63,7 @@
 <section class="shell band">
 	<p class="label">Our philosophy</p>
 	<ScrollText
-		class="mt-8 max-w-5xl text-4xl leading-[1.28] font-medium tracking-tight text-balance"
-	>
+		class="mt-8 max-w-5xl text-4xl leading-[1.28] font-medium tracking-tight text-balance">
 		Good design looks effortless. That is the hard part. Everything on the page has to earn its
 		place, and everything underneath it has to hold up.
 	</ScrollText>
@@ -81,24 +79,18 @@
 		<SectionHeading
 			label="What we do"
 			title="Four ways we work with you."
-			lead="Pick the one that matches where you are. Each links to exactly what's included, what it costs, and how long it takes."
-		/>
+			lead="Pick the one that matches where you are. Each links to exactly what's included, what it costs, and how long it takes." />
 
-		<div
-			{@attach revealGroup({ y: 20, stagger: 70 })}
-			class="mt-14 grid gap-4 md:grid-cols-2"
-		>
+		<div {@attach revealGroup({ y: 20, stagger: 70 })} class="mt-14 grid gap-4 md:grid-cols-2">
 			{#each services as service (service.slug)}
 				<a
 					data-reveal
 					href="/services/{service.slug}"
-					class="group flex h-full flex-col rounded-xl border border-line bg-surface p-7 hover:border-line-strong hover:shadow-subtle md:p-9"
-				>
+					class="group flex h-full flex-col rounded-xl border border-line bg-surface p-7 hover:border-line-strong hover:shadow-subtle md:p-9">
 					<div class="flex items-start justify-between gap-6">
 						<h3 class="text-2xl font-medium">{service.name}</h3>
 						<span
-							class="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-[background-color,border-color,color] duration-200 ease-out-expo group-hover:border-violet group-hover:bg-violet group-hover:text-white"
-						>
+							class="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-[background-color,border-color,color] duration-200 ease-out-expo group-hover:border-violet group-hover:bg-violet group-hover:text-white">
 							<ArrowRight class="size-3.5" />
 						</span>
 					</div>
@@ -135,13 +127,11 @@
 <section class="border-y border-line bg-sunken">
 	<div
 		{@attach revealGroup({ y: 16, stagger: 60 })}
-		class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x"
-	>
+		class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
 		{#each facts as fact (fact.label)}
 			<div
 				data-reveal
-				class="flex flex-col gap-2 px-2 py-10 md:items-center md:px-6 md:py-14 md:text-center"
-			>
+				class="flex flex-col gap-2 px-2 py-10 md:items-center md:px-6 md:py-14 md:text-center">
 				<p class="text-4xl font-medium">{fact.value}</p>
 				<p class="text-sm text-ink-muted">{fact.label}</p>
 			</div>
@@ -154,13 +144,11 @@
 	<SectionHeading
 		label="How it works"
 		title="Five steps, no mystery."
-		lead="You always know what's happening, what's next, and what it costs. That's most of what makes a project painless."
-	/>
+		lead="You always know what's happening, what's next, and what it costs. That's most of what makes a project painless." />
 
 	<ol
 		{@attach revealGroup({ y: 16, stagger: 60 })}
-		class="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5"
-	>
+		class="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5">
 		{#each steps as step (step.number)}
 			<li data-reveal class="flex flex-col gap-3 bg-surface p-6 md:p-7">
 				<span class="label text-violet">{step.number}</span>

@@ -25,12 +25,11 @@
 -->
 <div
 	{@attach revealGroup({ y: 18, stagger: 70 })}
-	class="focus-group grid grid-cols-1 gap-4 md:grid-cols-3"
->
+	class="focus-group grid grid-cols-1 gap-4 md:grid-cols-3">
 	{#each testimonials as { quote, name, company } (name)}
 		<figure data-reveal class={['flex h-full flex-col rounded-xl border p-6 md:p-7', card]}>
 			<blockquote class={['mb-6 text-balance', quoteTone]}>
-				<p class="text-base italic leading-relaxed">{quote}</p>
+				<p class="text-base leading-relaxed italic">{quote}</p>
 			</blockquote>
 
 			<figcaption class="mt-auto border-l-3 border-violet pl-3">

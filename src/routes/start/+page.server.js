@@ -1,51 +1,39 @@
 import { fail } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { RESEND_API_KEY, ENQUIRY_FROM } from '$app/env/private';
+import { buildEnquiryEmail } from '#lib/server/enquiry-email.js';
 
 // This route has a form action, so it can't be prerendered like the rest of the site.
 export const prerender = false;
 
 const REQUIRED = ['name', 'email', 'projectType', 'details'];
+const RECIPIENTS = ['haneef@wurks.studio', 'jamalhascientist@gmail.com'];
 
 /**
  * Delivery is deliberately pluggable. With RESEND_API_KEY set, enquiries are
- * emailed; without it, they're logged so the form still works in development and
- * nothing is silently swallowed in production.
+ * emailed; without it, the plain-text version is logged so the form still works
+ * in development and nothing is silently swallowed in production.
  */
 async function deliver(payload) {
-	const key = env.RESEND_API_KEY;
-	const to = env.ENQUIRY_TO || 'haneef@wurks.studio';
-	const from = env.ENQUIRY_FROM || 'Wurks Studio <enquiries@wurks.studio>';
+	const from = ENQUIRY_FROM || 'Wurks Studio <enquiries@wurks.studio>';
+	const { html, text, subject } = await buildEnquiryEmail(payload);
 
-	const lines = [
-		`Name: ${payload.name}`,
-		`Email: ${payload.email}`,
-		payload.phone && `Phone: ${payload.phone}`,
-		payload.company && `Company: ${payload.company}`,
-		'',
-		`Project type: ${payload.projectType}`,
-		`Budget: ${payload.budget || 'not stated'}`,
-		`Timeline: ${payload.timeline || 'not stated'}`,
-		payload.website && `Existing site: ${payload.website}`,
-		'',
-		'Details:',
-		payload.details
-	].filter(Boolean);
-
-	if (!key) {
+	if (!RESEND_API_KEY) {
 		console.warn('[enquiry] RESEND_API_KEY is not set. Logging the enquiry instead:');
-		console.warn(lines.join('\n'));
+		console.warn(`${subject}\n\n${text}`);
 		return { delivered: false };
 	}
 
 	const response = await fetch('https://api.resend.com/emails', {
 		method: 'POST',
-		headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+		headers: { authorization: `Bearer ${RESEND_API_KEY}`, 'content-type': 'application/json' },
 		body: JSON.stringify({
 			from,
-			to: [to],
+			to: RECIPIENTS,
+			// Hitting reply in the client goes straight back to the enquirer.
 			reply_to: payload.email,
-			subject: `New enquiry: ${payload.projectType} from ${payload.name}`,
-			text: lines.join('\n')
+			subject,
+			html,
+			text
 		})
 	});
 

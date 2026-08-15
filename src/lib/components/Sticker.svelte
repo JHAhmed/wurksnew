@@ -21,7 +21,6 @@
 		'rotate-[var(--sticker-rotate)] transition-transform duration-200 ease-spring hover:rotate-0',
 		tones[tone],
 		klass
-	]}
->
+	]}>
 	{@render children?.()}
 </span>

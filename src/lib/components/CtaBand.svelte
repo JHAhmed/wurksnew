@@ -33,8 +33,7 @@
 					href={secondary.href}
 					variant="ghost"
 					size="lg"
-					class="text-void-ink hover:border-void-line"
-				>
+					class="text-void-ink hover:border-void-line">
 					{secondary.label}
 				</Button>
 			</div>

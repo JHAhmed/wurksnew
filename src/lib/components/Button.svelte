@@ -42,14 +42,12 @@
 	{@render children?.()}
 	{#if arrow}
 		<ArrowUpRight
-			class="size-[1em] transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
-		/>
+			class="size-[1em] transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
 	{/if}
 	{#if badge}
 		<span
 			aria-hidden="true"
-			class="badge pointer-events-none absolute -top-2.5 -right-2.5 flex size-7 items-center justify-center rounded-full border-2 border-ink bg-lime text-ink md:size-9"
-		>
+			class="badge pointer-events-none absolute -top-2.5 -right-2.5 flex size-7 items-center justify-center rounded-full border-2 border-ink bg-lime text-ink md:size-9">
 			<ArrowUpRight class="size-3.5 md:size-4" />
 		</span>
 	{/if}

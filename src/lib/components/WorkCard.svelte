@@ -15,12 +15,10 @@
 			loading={priority ? 'eager' : 'lazy'}
 			fetchpriority={priority ? 'high' : 'auto'}
 			decoding="async"
-			class="size-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.025]"
-		/>
+			class="size-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.025]" />
 
 		<div
-			class="absolute bottom-3 left-3 flex items-center gap-2.5 rounded-full border border-line bg-surface/85 px-3.5 py-2 backdrop-blur-md"
-		>
+			class="absolute bottom-3 left-3 flex items-center gap-2.5 rounded-full border border-line bg-surface/85 px-3.5 py-2 backdrop-blur-md">
 			{#each project.stack.slice(0, 4) as tech (tech.id)}
 				<span class="text-ink-muted" title={tech.label}>
 					<TechIcon id={tech.id} class="size-4" />
@@ -31,8 +29,7 @@
 
 		{#if project.wip}
 			<span
-				class="absolute top-3 right-3 rounded-full border border-ink bg-lime px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase"
-			>
+				class="absolute top-3 right-3 rounded-full border border-ink bg-lime px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase">
 				In progress
 			</span>
 		{/if}
@@ -47,12 +44,10 @@
 		<div class="flex flex-col items-start gap-4 md:basis-3/5">
 			<p class="text-ink-muted">{project.summary}</p>
 			<span
-				class="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 ease-out-expo group-hover:text-violet"
-			>
+				class="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 ease-out-expo group-hover:text-violet">
 				Read the case study
 				<ArrowRight
-					class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-1"
-				/>
+					class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-1" />
 			</span>
 		</div>
 	</div>

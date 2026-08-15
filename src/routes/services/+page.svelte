@@ -7,8 +7,7 @@
 
 <Seo
 	title="Services"
-	description="Web design, web development, web apps and portals, and ongoing care. What Wurks Studio does, what's included, what it costs and how long it takes."
-/>
+	description="Web design, web development, web apps and portals, and ongoing care. What Wurks Studio does, what's included, what it costs and how long it takes." />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Services</p>
@@ -18,8 +17,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		No endless service menu. These are the four engagements we're genuinely good at. What's
 		included, what it costs and how long it takes is stated up front on each one.
 	</p>
@@ -31,8 +29,7 @@
 			<a
 				data-reveal
 				href="/services/{service.slug}"
-				class="group grid gap-8 rounded-xl border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-200 ease-out-expo hover:border-line-strong hover:shadow-subtle md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_auto] md:items-start md:gap-12 md:p-10"
-			>
+				class="group grid gap-8 rounded-xl border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-200 ease-out-expo hover:border-line-strong hover:shadow-subtle md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_auto] md:items-start md:gap-12 md:p-10">
 				<div>
 					<h2 class="text-3xl font-medium">{service.name}</h2>
 					<p class="mt-3 text-ink-muted">{service.tagline}</p>
@@ -56,8 +53,7 @@
 				</ul>
 
 				<span
-					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-[background-color,border-color,color] duration-200 ease-out-expo group-hover:border-violet group-hover:bg-violet group-hover:text-white"
-				>
+					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-[background-color,border-color,color] duration-200 ease-out-expo group-hover:border-violet group-hover:bg-violet group-hover:text-white">
 					<ArrowRight class="size-4" />
 				</span>
 			</a>

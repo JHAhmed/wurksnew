@@ -34,18 +34,15 @@
 	description="{project.summary} A {project.category.toLowerCase()} project by Wurks Studio."
 	image={project.image}
 	type="article"
-	{jsonLd}
-/>
+	{jsonLd} />
 
 <article>
 	<header class="shell pb-12 md:pb-16">
 		<a
 			href="/work"
-			class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 ease-out-expo hover:text-ink"
-		>
+			class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 ease-out-expo hover:text-ink">
 			<ArrowRight
-				class="size-3 rotate-180 transition-transform duration-200 ease-out-expo group-hover:-translate-x-1"
-			/>
+				class="size-3 rotate-180 transition-transform duration-200 ease-out-expo group-hover:-translate-x-1" />
 			All work
 		</a>
 
@@ -58,8 +55,7 @@
 		<p
 			data-reveal
 			{@attach reveal({ y: 14, delay: 80 })}
-			class="mt-8 max-w-2xl text-xl text-ink-muted"
-		>
+			class="mt-8 max-w-2xl text-xl text-ink-muted">
 			{project.excerpt}
 		</p>
 	</header>
@@ -70,16 +66,14 @@
 			alt={project.imageAlt}
 			fetchpriority="high"
 			decoding="async"
-			class="aspect-[16/10] w-full rounded-xl border border-line object-cover"
-		/>
+			class="aspect-[16/10] w-full rounded-xl border border-line object-cover" />
 	</div>
 
 	<!-- Facts bar: the details a prospective client scans for before reading. -->
 	<div class="shell mt-14 md:mt-20">
 		<dl
 			{@attach revealGroup({ y: 14, stagger: 50 })}
-			class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5"
-		>
+			class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5">
 			{#each meta as row (row.label)}
 				<div data-reveal class="flex flex-col gap-2 bg-surface p-5 md:p-6">
 					<dt class="label">{row.label}</dt>
@@ -116,8 +110,7 @@
 			<p
 				data-reveal
 				{@attach reveal({ y: 16 })}
-				class="max-w-3xl text-2xl leading-relaxed font-medium text-balance"
-			>
+				class="max-w-3xl text-2xl leading-relaxed font-medium text-balance">
 				{project.challenge}
 			</p>
 		</div>
@@ -149,11 +142,9 @@
 				{#each project.delivered as item (item)}
 					<li
 						data-reveal
-						class="flex items-start gap-3 rounded-lg border border-line bg-surface p-5"
-					>
+						class="flex items-start gap-3 rounded-lg border border-line bg-surface p-5">
 						<span
-							class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink"
-						>
+							class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
 							<Check class="size-3" />
 						</span>
 						<span class="text-ink-muted">{item}</span>
@@ -167,11 +158,9 @@
 	<section class="border-t border-line">
 		<a
 			href="/work/{next.slug}"
-			class="group block bg-sunken transition-colors duration-300 ease-out-expo hover:bg-line"
-		>
+			class="group block bg-sunken transition-colors duration-300 ease-out-expo hover:bg-line">
 			<div
-				class="shell flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-20"
-			>
+				class="shell flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-20">
 				<div>
 					<p class="label">Next project</p>
 					<p class="mt-4 text-4xl font-medium">{next.title}</p>
@@ -179,8 +168,7 @@
 				</div>
 
 				<span
-					class="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-[background-color,color,transform] duration-200 ease-out-expo group-hover:bg-ink group-hover:text-paper md:size-20"
-				>
+					class="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-[background-color,color,transform] duration-200 ease-out-expo group-hover:bg-ink group-hover:text-paper md:size-20">
 					<ArrowRight class="size-5 transition-transform duration-200 ease-out-expo" />
 				</span>
 			</div>
@@ -190,5 +178,4 @@
 
 <CtaBand
 	title="Want something like this?"
-	lead="Every project on this site started with a short conversation about what the business actually needed. Yours can too."
-/>
+	lead="Every project on this site started with a short conversation about what the business actually needed. Yours can too." />

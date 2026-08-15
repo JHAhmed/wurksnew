@@ -6,6 +6,7 @@ export { default as Hero } from './Hero.svelte';
 export { default as Marquee } from './Marquee.svelte';
 export { default as ScrollText } from './ScrollText.svelte';
 export { default as SectionHeading } from './SectionHeading.svelte';
+export { default as Select } from './Select.svelte';
 export { default as Seo } from './Seo.svelte';
 export { default as Sticker } from './Sticker.svelte';
 export { default as TechIcon } from './TechIcon.svelte';

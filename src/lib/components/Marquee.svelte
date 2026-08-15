@@ -15,15 +15,13 @@
 {#snippet pass(hidden)}
 	<ul
 		class="flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16"
-		aria-hidden={hidden ? 'true' : undefined}
-	>
+		aria-hidden={hidden ? 'true' : undefined}>
 		{#each items as item (keyOf(item))}
 			<li
 				class={[
 					'flex items-center gap-10 text-lg font-medium whitespace-nowrap md:gap-16',
 					textTone
-				]}
-			>
+				]}>
 				{#if entry}
 					{@render entry(item)}
 				{:else}

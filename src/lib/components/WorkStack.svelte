@@ -83,36 +83,30 @@
 			data-card
 			style:--i={i}
 			style:z-index={i + 1}
-			class="work-stack__item sticky pb-6 md:pb-10"
-		>
+			class="work-stack__item sticky pt-4 pb-6 md:pt-6 md:pb-10">
 			<a
 				data-card-inner
 				href="/work/{project.slug}"
-				class="group block origin-top rounded-2xl border-2 border-ink bg-surface p-4 shadow-[6px_6px_0_var(--color-ink)] transition-[box-shadow,translate] duration-200 ease-out-expo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[10px_10px_0_var(--color-violet)] md:p-6"
-			>
+				class="group block origin-top rounded-2xl border-2 border-ink bg-surface p-4 shadow-[6px_6px_0_var(--color-ink)] transition-[box-shadow,translate] duration-200 ease-out-expo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[10px_10px_0_var(--color-violet)] md:p-6">
 				<div
-					class="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:gap-10"
-				>
+					class="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:gap-10">
 					<div class="relative overflow-hidden rounded-xl border-2 border-ink bg-sunken">
 						<img
 							src={project.image}
 							alt={project.imageAlt}
 							loading={i === 0 ? 'eager' : 'lazy'}
 							decoding="async"
-							class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
-						/>
+							class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]" />
 
 						{#if project.flagship}
 							<span
-								class="absolute top-3 left-3 rounded-full border-2 border-ink bg-lime px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase"
-							>
+								class="absolute top-3 left-3 rounded-full border-2 border-ink bg-lime px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase">
 								Flagship
 							</span>
 						{/if}
 						{#if project.wip}
 							<span
-								class="absolute top-3 right-3 rounded-full border-2 border-ink bg-surface px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase"
-							>
+								class="absolute top-3 right-3 rounded-full border-2 border-ink bg-surface px-3 py-1 text-micro font-medium tracking-[0.16em] text-ink uppercase">
 								In progress
 							</span>
 						{/if}
@@ -129,8 +123,7 @@
 						<ul class="flex flex-wrap items-center gap-3">
 							{#each project.stack.slice(0, 4) as tech (tech.id)}
 								<li
-									class="flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs text-ink-muted"
-								>
+									class="flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs text-ink-muted">
 									<TechIcon id={tech.id} class="size-3.5" />
 									{tech.label}
 								</li>
@@ -138,12 +131,10 @@
 						</ul>
 
 						<span
-							class="mt-1 inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-medium transition-[background-color,color] duration-200 ease-out-expo group-hover:bg-ink group-hover:text-paper"
-						>
+							class="mt-1 inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-medium transition-[background-color,color] duration-200 ease-out-expo group-hover:bg-ink group-hover:text-paper">
 							Read the case study
 							<ArrowUpRight
-								class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
-							/>
+								class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
 						</span>
 					</div>
 				</div>

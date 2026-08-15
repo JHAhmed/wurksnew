@@ -7,8 +7,7 @@
 
 <Seo
 	title="Process"
-	description="How a Wurks Studio project runs, step by step: conversation, scope and proposal, design, build, launch and care. Fixed scope, weekly updates, no surprises."
-/>
+	description="How a Wurks Studio project runs, step by step: conversation, scope and proposal, design, build, launch and care. Fixed scope, weekly updates, no surprises." />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Process</p>
@@ -18,8 +17,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		Most of what makes a web project stressful isn't the work. It's not knowing what's happening. So
 		here is exactly how it goes, before you've spent a rupee.
 	</p>
@@ -31,8 +29,7 @@
 			{#each steps as step (step.number)}
 				<li
 					data-reveal
-					class="grid gap-6 rounded-xl border border-line bg-surface p-7 md:grid-cols-[minmax(0,4rem)_minmax(0,22rem)_minmax(0,1fr)] md:gap-12 md:p-10"
-				>
+					class="grid gap-6 rounded-xl border border-line bg-surface p-7 md:grid-cols-[minmax(0,4rem)_minmax(0,22rem)_minmax(0,1fr)] md:gap-12 md:p-10">
 					<span class="text-3xl font-medium text-violet">{step.number}</span>
 
 					<div>
@@ -42,13 +39,11 @@
 					</div>
 
 					<ul
-						class="flex flex-col gap-3 border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-12"
-					>
+						class="flex flex-col gap-3 border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-12">
 						{#each step.detail as item (item)}
 							<li class="flex items-start gap-3 text-sm">
 								<span
-									class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-lime text-ink"
-								>
+									class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
 									<Check class="size-2.5" />
 								</span>
 								<span class="text-ink-muted">{item}</span>
@@ -64,8 +59,7 @@
 <section class="shell band">
 	<p class="label">How we work</p>
 	<ScrollText
-		class="mt-8 max-w-5xl text-4xl leading-[1.28] font-medium tracking-tight text-balance"
-	>
+		class="mt-8 max-w-5xl text-2xl leading-[1.28] font-medium tracking-tight text-balance md:text-4xl">
 		We would rather lose a project at the proposal stage than deliver one that doesn't work. That
 		single preference explains almost everything else about how we run things.
 	</ScrollText>
@@ -73,11 +67,11 @@
 
 <section class="band border-t border-line bg-sunken">
 	<div class="shell">
-		<div {@attach revealGroup({ y: 18, stagger: 70 })} class="grid gap-4 md:grid-cols-2">
+		<div {@attach revealGroup({ y: 18, stagger: 70 })} class="grid grid-cols-2 gap-4">
 			{#each principles as principle (principle.title)}
 				<div data-reveal class="rounded-xl border border-line bg-surface p-7 md:p-9">
-					<h3 class="text-2xl font-medium">{principle.title}</h3>
-					<p class="mt-4 text-lg text-ink-muted">{principle.body}</p>
+					<h3 class="text-xl font-medium md:text-2xl">{principle.title}</h3>
+					<p class="mt-4 text-sm text-ink-muted md:text-lg">{principle.body}</p>
 				</div>
 			{/each}
 		</div>
@@ -86,5 +80,4 @@
 
 <CtaBand
 	title="Ready when you are."
-	lead="Step one costs nothing and takes about twenty minutes."
-/>
+	lead="Step one costs nothing and takes about twenty minutes." />

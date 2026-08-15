@@ -32,8 +32,7 @@
 <Seo
 	title="Studio"
 	description="Wurks Studio is a small web design and development studio in Chennai, building fast, considered websites and web apps since {site.founded}."
-	{jsonLd}
-/>
+	{jsonLd} />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">The studio</p>
@@ -43,8 +42,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		Wurks Studio designs and builds for the web. We work with a small number of clients at a time,
 		which is the only honest way to give a project the attention it needs.
 	</p>
@@ -53,13 +51,11 @@
 <section class="border-y border-line bg-sunken">
 	<div
 		{@attach revealGroup({ y: 16, stagger: 60 })}
-		class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x"
-	>
+		class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
 		{#each facts as fact (fact.label)}
 			<div
 				data-reveal
-				class="flex flex-col gap-2 px-2 py-10 md:items-center md:px-6 md:py-14 md:text-center"
-			>
+				class="flex flex-col gap-2 px-2 py-10 md:items-center md:px-6 md:py-14 md:text-center">
 				<p class="text-4xl font-medium">{fact.value}</p>
 				<p class="text-sm text-ink-muted">{fact.label}</p>
 			</div>

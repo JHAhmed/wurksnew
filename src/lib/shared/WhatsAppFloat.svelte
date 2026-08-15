@@ -29,7 +29,6 @@
 		'fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full border-2 border-ink bg-surface text-whatsapp shadow-float',
 		'transition-[opacity,transform,background-color,color] duration-300 ease-out-expo hover:bg-whatsapp hover:text-white active:scale-[0.95] md:right-6 md:bottom-6',
 		shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
-	]}
->
+	]}>
 	<WhatsappLogo class="size-7" />
 </a>

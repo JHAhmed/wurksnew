@@ -10,8 +10,7 @@
 
 <Seo
 	title="Work"
-	description="Selected websites, web apps and product work by Wurks Studio. Includes Audire, Metromale Clinic, Daystar Solar, Zinda Education and UR Design."
-/>
+	description="Selected websites, web apps and product work by Wurks Studio. Includes Audire, Metromale Clinic, Daystar Solar, Zinda Education and UR Design." />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Work</p>
@@ -21,8 +20,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		Every project below is live, or on its way there. Each case study covers what the problem
 		actually was, what we did about it, and what shipped.
 	</p>
@@ -32,8 +30,7 @@
 	<div
 		role="group"
 		aria-label="Filter projects by type"
-		class="flex flex-wrap gap-2 border-y border-line py-5"
-	>
+		class="flex flex-wrap gap-2 border-y border-line py-5">
 		{#each categories as category (category)}
 			{@const isActive = active === category}
 			<button
@@ -45,8 +42,7 @@
 					isActive
 						? 'border-ink bg-ink text-paper'
 						: 'border-line-strong text-ink-muted hover:border-ink hover:text-ink'
-				]}
-			>
+				]}>
 				{category}
 			</button>
 		{/each}
@@ -69,5 +65,4 @@
 
 <CtaBand
 	title="Your project could be the next one here."
-	lead="Tell us what you're trying to build. We'll tell you what it takes, what it costs, and whether we're the right studio for it."
-/>
+	lead="Tell us what you're trying to build. We'll tell you what it takes, what it costs, and whether we're the right studio for it." />

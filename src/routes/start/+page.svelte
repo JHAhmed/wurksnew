@@ -1,6 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
-	import { Button, Seo, Sticker } from '#lib/components';
+	import { Button, Select, Seo, Sticker } from '#lib/components';
 	import { contact } from '#lib/content';
 	import ArrowRight from '~icons/ph/arrow-right-bold';
 	import Check from '~icons/ph/check-bold';
@@ -40,11 +40,13 @@
 	];
 
 	const timelines = [
-		'As soon as possible',
-		'In the next month or two',
-		'Three months or more',
-		'Just exploring'
+		{ value: 'As soon as possible', label: 'As soon as possible' },
+		{ value: 'In the next month or two', label: 'In the next month or two' },
+		{ value: 'Three months or more', label: 'Three months or more' },
+		{ value: 'Just exploring', label: 'Just exploring' }
 	];
+
+	let timeline = $state('');
 
 	let last = $derived(steps.length - 1);
 	let progress = $derived(((step + 1) / steps.length) * 100);
@@ -53,7 +55,7 @@
 	const gates = { 0: ['projectType'], 2: ['details'], 3: ['name', 'email'] };
 
 	/** @type {HTMLFormElement} */
-	let formEl;
+	let formEl = $state(null);
 	let stepError = $state('');
 
 	function advance() {
@@ -79,8 +81,7 @@
 <Seo
 	title="Start a project"
 	description="Tell Wurks Studio about your project. Four short steps, and a straight answer on scope, cost and timeline within one working day."
-	noindex
-/>
+	noindex />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Start a project</p>
@@ -97,8 +98,7 @@
 			{#if form?.success}
 				<div class="flex flex-col items-start gap-6 py-10 text-center md:py-16">
 					<span
-						class="mx-auto flex size-16 items-center justify-center rounded-full bg-lime text-ink"
-					>
+						class="mx-auto flex size-16 items-center justify-center rounded-full bg-lime text-ink">
 						<Check class="size-7" />
 					</span>
 					<div class="mx-auto max-w-md">
@@ -110,8 +110,7 @@
 					</div>
 					<div class="mx-auto flex flex-wrap justify-center gap-3">
 						<Button href={contact.whatsapp} external variant="outline" arrow
-							>Message on WhatsApp</Button
-						>
+							>Message on WhatsApp</Button>
 						<Button href="/work" variant="ghost">Browse the work</Button>
 					</div>
 				</div>
@@ -125,8 +124,8 @@
 					<div class="mt-3 h-1 overflow-hidden rounded-full bg-sunken">
 						<div
 							class="h-full rounded-full bg-violet transition-[width] duration-300 ease-out-expo"
-							style:width="{progress}%"
-						></div>
+							style:width="{progress}%">
+						</div>
 					</div>
 				</div>
 
@@ -140,8 +139,7 @@
 							submitting = false;
 						};
 					}}
-					class="flex flex-col gap-8"
-				>
+					class="flex flex-col gap-8">
 					<!-- Honeypot: hidden from people, tempting to bots. -->
 					<div class="absolute -left-[9999px]" aria-hidden="true">
 						<label>
@@ -164,8 +162,7 @@
 											name="projectType"
 											value={type.value}
 											class="size-4 accent-[var(--color-violet)]"
-											required
-										/>
+											required />
 										<span class="font-medium">{type.value}</span>
 									</span>
 									<span class="pl-7 text-sm text-ink-soft">{type.hint}</span>
@@ -189,8 +186,7 @@
 												type="radio"
 												name="budget"
 												value={budget}
-												class="size-4 accent-[var(--color-violet)]"
-											/>
+												class="size-4 accent-[var(--color-violet)]" />
 											<span>{budget}</span>
 										</label>
 									{/each}
@@ -198,13 +194,15 @@
 							</div>
 
 							<div>
-								<label for="timeline" class="label mb-3 block">When do you want to start?</label>
-								<select id="timeline" name="timeline" class="input">
-									<option value="">Choose one</option>
-									{#each timelines as timeline (timeline)}
-										<option value={timeline}>{timeline}</option>
-									{/each}
-								</select>
+								<label id="timeline-label" for="timeline" class="label mb-3 block">
+									When do you want to start?
+								</label>
+								<Select
+									id="timeline"
+									name="timeline"
+									items={timelines}
+									placeholder="Choose one"
+									bind:value={timeline} />
 							</div>
 						</div>
 					</fieldset>
@@ -231,15 +229,13 @@
 
 							<div>
 								<label for="website" class="label mb-2 block"
-									>Existing site or reference (optional)</label
-								>
+									>Existing site or reference (optional)</label>
 								<input
 									id="website"
 									name="website"
 									type="text"
 									class="input"
-									placeholder="yourbusiness.com"
-								/>
+									placeholder="yourbusiness.com" />
 							</div>
 						</div>
 					</fieldset>
@@ -261,8 +257,7 @@
 									required
 									autocomplete="name"
 									class="input"
-									aria-invalid={form?.missing?.includes('name') ? 'true' : undefined}
-								/>
+									aria-invalid={form?.missing?.includes('name') ? 'true' : undefined} />
 							</div>
 
 							<div>
@@ -276,8 +271,7 @@
 									required
 									autocomplete="email"
 									class="input"
-									aria-invalid={form?.missing?.includes('email') ? 'true' : undefined}
-								/>
+									aria-invalid={form?.missing?.includes('email') ? 'true' : undefined} />
 							</div>
 
 							<div>
@@ -292,8 +286,7 @@
 									name="company"
 									type="text"
 									autocomplete="organization"
-									class="input"
-								/>
+									class="input" />
 							</div>
 						</div>
 					</fieldset>
@@ -305,8 +298,7 @@
 					{#if form?.message}
 						<p
 							role="alert"
-							class="rounded-lg border border-blush-deep/40 bg-blush-deep/5 p-4 text-sm text-blush-deep"
-						>
+							class="rounded-lg border border-blush-deep/40 bg-blush-deep/5 p-4 text-sm text-blush-deep">
 							{form.message}
 						</p>
 					{/if}
@@ -326,12 +318,10 @@
 							<button
 								type="button"
 								onclick={advance}
-								class="js-only group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink bg-ink px-6 py-3 font-medium text-paper transition-[transform,background-color,border-color] duration-200 ease-out-expo hover:border-violet hover:bg-violet active:scale-[0.97]"
-							>
+								class="js-only group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink bg-ink px-6 py-3 font-medium text-paper transition-[transform,background-color,border-color] duration-200 ease-out-expo hover:border-violet hover:bg-violet active:scale-[0.97]">
 								Continue
 								<ArrowRight
-									class="size-4 transition-transform duration-200 ease-out-expo group-hover:translate-x-1"
-								/>
+									class="size-4 transition-transform duration-200 ease-out-expo group-hover:translate-x-1" />
 							</button>
 						{/if}
 
@@ -359,8 +349,7 @@
 						href={contact.whatsapp}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex w-fit items-center gap-2.5 rounded-full border-2 border-ink bg-whatsapp px-5 py-2.5 text-sm font-medium text-white transition-[background-color,color,transform] duration-200 ease-out-expo hover:bg-whatsapp-deep active:scale-[0.97]"
-					>
+						class="inline-flex w-fit items-center gap-2.5 rounded-full border-2 border-ink bg-whatsapp px-5 py-2.5 text-sm font-medium text-white transition-[background-color,color,transform] duration-200 ease-out-expo hover:bg-whatsapp-deep active:scale-[0.97]">
 						<WhatsappLogo class="size-4" />
 						WhatsApp
 					</a>

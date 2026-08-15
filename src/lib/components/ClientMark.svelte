@@ -21,8 +21,7 @@
 				alt="{client.name} logo"
 				loading="lazy"
 				decoding="async"
-				class={['logo h-full w-auto object-contain', tone === 'dark' && 'logo-invert']}
-			/>
+				class={['logo h-full w-auto object-contain', tone === 'dark' && 'logo-invert']} />
 		{:else}
 			<span class="text-lg font-medium tracking-tight">{client.name}</span>
 		{/if}
@@ -30,8 +29,7 @@
 
 	<span
 		aria-hidden="true"
-		class={['name absolute top-1/2 left-1/2 text-lg font-medium tracking-tight', nameTone]}
-	>
+		class={['name absolute top-1/2 left-1/2 text-lg font-medium tracking-tight', nameTone]}>
 		{client.name}
 	</span>
 </span>

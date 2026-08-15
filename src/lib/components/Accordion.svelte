@@ -17,13 +17,11 @@
 					aria-expanded={isOpen}
 					aria-controls="{idPrefix}-panel-{i}"
 					onclick={() => (openIndex = isOpen ? -1 : i)}
-					class="group flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left transition-colors duration-200 ease-out-expo hover:text-violet"
-				>
+					class="group flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left transition-colors duration-200 ease-out-expo hover:text-violet">
 					<span class="text-lg font-medium md:text-xl">{item.q}</span>
 					<span
 						class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[transform,background-color,border-color] duration-200 ease-out-expo group-hover:border-violet group-hover:bg-violet group-hover:text-white"
-						class:rotate-45={isOpen}
-					>
+						class:rotate-45={isOpen}>
 						<Plus class="size-3.5" />
 					</span>
 				</button>
@@ -36,14 +34,12 @@
 				role="region"
 				aria-labelledby="{idPrefix}-trigger-{i}"
 				class="grid transition-[grid-template-rows] duration-300 ease-out-expo"
-				style:grid-template-rows={isOpen ? '1fr' : '0fr'}
-			>
+				style:grid-template-rows={isOpen ? '1fr' : '0fr'}>
 				<div class="overflow-hidden">
 					<p
 						class="max-w-2xl pb-7 text-ink-muted transition-opacity duration-200 ease-out-expo"
 						class:opacity-0={!isOpen}
-						inert={!isOpen}
-					>
+						inert={!isOpen}>
 						{item.a}
 					</p>
 				</div>

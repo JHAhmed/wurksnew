@@ -58,8 +58,7 @@
 <Seo
 	title="Contact"
 	description="Talk to Wurks Studio on WhatsApp, email or phone. A web design and development studio in Chennai. Replies within one working day."
-	{jsonLd}
-/>
+	{jsonLd} />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Contact</p>
@@ -69,8 +68,7 @@
 	<p
 		data-reveal
 		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted"
-	>
+		class="mt-6 max-w-2xl text-lg text-ink-muted">
 		No gatekeeping. No contact form you'll never hear back from. Pick whichever suits you.
 		{contact.responseTime}.
 	</p>
@@ -85,13 +83,11 @@
 				href={channel.href}
 				target={channel.external ? '_blank' : undefined}
 				rel={channel.external ? 'noopener noreferrer' : undefined}
-				class="group flex min-h-64 flex-col justify-between rounded-xl border-2 p-7 active:scale-[0.99] md:p-8 {channel.tone}"
-			>
+				class="group flex min-h-64 flex-col justify-between rounded-xl border-2 p-7 active:scale-[0.99] md:p-8 {channel.tone}">
 				<div class="flex items-start justify-between gap-4">
 					<Icon class="size-7" />
 					<ArrowUpRight
-						class="size-5 opacity-40 transition-[transform,opacity] duration-200 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
-					/>
+						class="size-5 opacity-40 transition-[transform,opacity] duration-200 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
 				</div>
 
 				<div>
@@ -144,8 +140,7 @@
 					href={contact.linkedin}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="mt-4 inline-flex items-center gap-2 text-lg font-medium underline underline-offset-4 transition-colors duration-200 ease-out-expo hover:text-violet"
-				>
+					class="mt-4 inline-flex items-center gap-2 text-lg font-medium underline underline-offset-4 transition-colors duration-200 ease-out-expo hover:text-violet">
 					LinkedIn
 					<ArrowUpRight class="size-4" />
 				</a>
