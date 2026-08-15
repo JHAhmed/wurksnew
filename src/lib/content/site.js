@@ -1,6 +1,10 @@
 export const site = {
 	name: 'Wurks Studio',
-	url: 'https://wurks.studio',
+	// www is the canonical host: it is what the DNS actually serves and what
+	// Google has indexed, while the bare domain 308s here. Every canonical,
+	// og:url, sitemap entry and JSON-LD id is built from this, so it must match
+	// the host that answers with a 200 or we publish a canonical that redirects.
+	url: 'https://www.wurks.studio',
 	tagline: 'Minimalist web design & development',
 	description:
 		'Wurks Studio is a web design and development studio in Chennai. We build fast, considered websites and web apps for businesses that want to be taken seriously online.',

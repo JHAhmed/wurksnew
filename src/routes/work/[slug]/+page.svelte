@@ -2,6 +2,7 @@
 	import { Button, CtaBand, Seo, TechIcon } from '#lib/components';
 	import { reveal, revealGroup } from '#lib/motion';
 	import { site } from '#lib/content';
+	import { breadcrumbSchema } from '#lib/seo';
 	import ArrowRight from '~icons/ph/arrow-right-bold';
 	import Check from '~icons/ph/check-bold';
 
@@ -18,15 +19,21 @@
 		].filter((row) => row.value)
 	);
 
-	let jsonLd = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'CreativeWork',
-		name: `${project.title}: ${project.category}`,
-		about: project.industry,
-		description: project.summary,
-		image: `${site.url}${project.image}`,
-		creator: { '@type': 'Organization', name: site.name, url: site.url }
-	});
+	let jsonLd = $derived([
+		{
+			'@context': 'https://schema.org',
+			'@type': 'CreativeWork',
+			name: `${project.title}: ${project.category}`,
+			about: project.industry,
+			description: project.summary,
+			image: `${site.url}${project.image}`,
+			creator: { '@type': 'Organization', name: site.name, url: site.url }
+		},
+		breadcrumbSchema([
+			{ name: 'Work', path: '/work' },
+			{ name: project.title, path: `/work/${project.slug}` }
+		])
+	]);
 </script>
 
 <Seo

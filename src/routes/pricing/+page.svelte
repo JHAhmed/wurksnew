@@ -2,12 +2,19 @@
 	import { Accordion, Button, CtaBand, Seo, Sticker } from '#lib/components';
 	import { reveal, revealGroup } from '#lib/motion';
 	import { carePlan, faqs, priceFactors, tiers } from '#lib/content';
+	import { faqSchema } from '#lib/seo';
 	import Check from '~icons/ph/check-bold';
+
+	// The same FAQ set also renders on /services, but the markup lives here only.
+	// Pricing is where the cost questions belong, and one canonical home keeps
+	// two URLs from claiming identical Q&A.
+	const jsonLd = faqSchema(faqs);
 </script>
 
 <Seo
 	title="Pricing"
-	description="What a website costs at Wurks Studio: landing pages from ₹15,000, business websites from ₹45,000, web apps from ₹1,20,000, care plans from ₹5,000 a month." />
+	description="What a website costs at Wurks Studio: landing pages from ₹15,000, business websites from ₹45,000, web apps from ₹1,20,000, care plans from ₹5,000 a month."
+	{jsonLd} />
 
 <section class="shell pb-14 md:pb-20">
 	<p class="label">Pricing</p>

@@ -2,6 +2,7 @@
 	import { Accordion, Button, CtaBand, Seo, Sticker, WorkCard } from '#lib/components';
 	import { reveal, revealGroup } from '#lib/motion';
 	import { contact, services, site } from '#lib/content';
+	import { breadcrumbSchema, faqSchema } from '#lib/seo';
 	import ArrowRight from '~icons/ph/arrow-right-bold';
 	import Check from '~icons/ph/check-bold';
 
@@ -10,20 +11,30 @@
 
 	let others = $derived(services.filter((s) => s.slug !== service.slug));
 
-	let jsonLd = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'Service',
-		serviceType: service.name,
-		description: service.intro,
-		provider: { '@type': 'Organization', name: site.name, url: site.url },
-		areaServed: site.locality,
-		offers: {
-			'@type': 'Offer',
-			priceCurrency: 'INR',
-			price: service.startingAt.replace(/[^\d]/g, ''),
-			description: `Starting from ${service.startingAt}${service.priceSuffix ?? ''}`
-		}
-	});
+	// Three graphs on one page: what the service is, where it sits in the site,
+	// and the questions it answers. Each service carries its own FAQ set, so
+	// unlike the shared list on /pricing these are unique per URL.
+	let jsonLd = $derived([
+		{
+			'@context': 'https://schema.org',
+			'@type': 'Service',
+			serviceType: service.name,
+			description: service.intro,
+			provider: { '@type': 'Organization', name: site.name, url: site.url },
+			areaServed: site.locality,
+			offers: {
+				'@type': 'Offer',
+				priceCurrency: 'INR',
+				price: service.startingAt.replace(/[^\d]/g, ''),
+				description: `Starting from ${service.startingAt}${service.priceSuffix ?? ''}`
+			}
+		},
+		breadcrumbSchema([
+			{ name: 'Services', path: '/services' },
+			{ name: service.name, path: `/services/${service.slug}` }
+		]),
+		...(service.faqs?.length ? [faqSchema(service.faqs)] : [])
+	]);
 </script>
 
 <Seo

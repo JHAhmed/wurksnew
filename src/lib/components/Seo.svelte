@@ -38,9 +38,13 @@
 	<meta property="og:title" content={fullTitle} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={imageUrl} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={fullTitle} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={site.name} />
+	<meta property="og:locale" content="en_IN" />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={fullTitle} />

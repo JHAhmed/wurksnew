@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /start
 
-Sitemap: https://wurks.studio/sitemap.xml
+# /start is intentionally not disallowed here. The page already sends
+# `noindex`, and a Disallow would stop crawlers reading that tag at all —
+# leaving the URL eligible for a bare, contentless listing. Letting them
+# fetch it is what actually keeps it out of the index.
+
+Sitemap: https://www.wurks.studio/sitemap.xml
