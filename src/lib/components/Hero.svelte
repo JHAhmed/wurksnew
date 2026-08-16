@@ -5,6 +5,7 @@
 	import { splitChars, scramble } from '#lib/motion/text.js';
 	import Sparkle from '~icons/octicon/sparkle-fill-24';
 	import HeartStraight from '~icons/ph/heart-straight-fill';
+	import { scale } from 'svelte/transition';
 
 	const EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
@@ -117,6 +118,29 @@
 		const target = root.querySelector('[data-scramble]');
 		if (target) teardown.push(scramble(target, { duration: 1900, hold: 700 }));
 
+		// 6. The heart badge scales up and fades in after the rest of the headline is done.
+		const heart = root.querySelector('[data-heart]');
+		if (heart) {
+			heart.animate(
+				[
+					{ opacity: 0, transform: 'scale(0)' },
+					{
+						opacity: 1,
+						transform: 'scale(1.26)',
+						offset: 0.42,
+						easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)'
+					},
+					{
+						opacity: 1,
+						transform: 'scale(1)',
+						offset: 0.7,
+						easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+					}
+				],
+				{ duration: 500, delay: 1200, fill: 'both' }
+			);
+		}
+
 		return () => teardown.forEach((fn) => fn());
 	});
 </script>
@@ -140,7 +164,7 @@
 					>M<span
 						data-expander
 						style="--o-size: 0.78em; --o-stretch: 2.1em"
-						class="mx-[0.02em] inline-block h-[0.72em] w-[var(--o-size)] rounded-full border-[0.085em] border-current align-baseline"
+						class="mx-[0.02em] inline-block h-[0.72em] w-(--o-size) rounded-full border-[0.085em] border-current align-baseline"
 					></span
 					>DERN</span>
 				<Sparkle
@@ -173,9 +197,16 @@
 	</div>
 
 	<div data-tail data-reveal class="mt-10">
-		<Sticker tone="lime" rotate={-2} class="relative">
+		<Sticker tone="lime" rotate={0} class="relative hover:rotate-2">
 			Based in Chennai, India
-			<HeartStraight class="size-4 rotate-[18deg] text-blush" />
+			<HeartStraight data-heart class="absolute -top-2 -right-2 size-6 rotate-20 text-blush" />
 		</Sticker>
 	</div>
 </section>
+
+<!-- <style>
+	[data-heart] {
+		opacity: 0;
+		transform: scale(0);
+	}
+</style> -->

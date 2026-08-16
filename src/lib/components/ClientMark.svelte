@@ -9,19 +9,29 @@
 	 */
 	let { client, tone = 'light' } = $props();
 
-	let markTone = $derived(tone === 'dark' ? 'text-void-muted' : 'text-ink-soft');
-	let nameTone = $derived(tone === 'dark' ? 'text-lime' : 'text-violet');
+	/*
+	 * `violet` is not just `dark` with a different name: on a saturated ground the
+	 * warm grey that reads as recessive on near-black turns muddy, so the marks go
+	 * to plain white and carry more of it.
+	 */
+	const tones = {
+		light: { mark: 'text-ink-soft', name: 'text-violet', logo: 'logo' },
+		dark: { mark: 'text-void-muted', name: 'text-lime', logo: 'logo logo-invert' },
+		violet: { mark: 'text-white', name: 'text-lime', logo: 'logo logo-bright' }
+	};
+
+	let palette = $derived(tones[tone] ?? tones.light);
 </script>
 
-<span class="client relative inline-flex h-9 items-center justify-center whitespace-nowrap">
-	<span class={['mark inline-flex h-full items-center', markTone]}>
+<span class="client relative inline-flex h-8 items-center justify-center whitespace-nowrap md:h-12">
+	<span class={['mark inline-flex h-full items-center', palette.mark]}>
 		{#if client.logo}
 			<img
 				src={client.logo}
 				alt="{client.name} logo"
 				loading="lazy"
 				decoding="async"
-				class={['logo h-full w-auto object-contain', tone === 'dark' && 'logo-invert']} />
+				class={['h-full w-auto object-contain', palette.logo]} />
 		{:else}
 			<span class="text-lg font-medium tracking-tight">{client.name}</span>
 		{/if}
@@ -29,7 +39,7 @@
 
 	<span
 		aria-hidden="true"
-		class={['name absolute top-1/2 left-1/2 text-lg font-medium tracking-tight', nameTone]}>
+		class={['name absolute top-1/2 left-1/2 text-lg font-medium tracking-tight', palette.name]}>
 		{client.name}
 	</span>
 </span>
@@ -57,6 +67,15 @@
 	.logo-invert {
 		filter: brightness(0) invert(1);
 		opacity: 0.75;
+	}
+
+	/*
+	 * On the violet ground the marks are the only light in the band, so they hold
+	 * near-full strength. Anything dimmer starts to look like it failed to load.
+	 */
+	.logo-bright {
+		filter: brightness(0) invert(1);
+		opacity: 0.92;
 	}
 
 	.name {

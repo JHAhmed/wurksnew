@@ -13,7 +13,7 @@
 <section class="shell flex min-h-[60vh] flex-col justify-center py-20">
 	<p class="label">Error {page.status}</p>
 
-	<h1 class="mt-7 max-w-3xl text-6xl font-medium">
+	<h1 class="mt-7 max-w-3xl text-3xl font-medium md:text-5xl">
 		{#if is404}
 			This page doesn't exist.
 		{:else}

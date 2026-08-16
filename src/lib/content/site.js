@@ -92,12 +92,12 @@ export const facts = [
  */
 export const clients = [
 	{ name: 'Transforma', logo: '/clients/transforma.svg' },
-	{ name: 'Audire', logo: null },
+	{ name: 'Audire', logo: '/clients/audire.svg' },
 	{ name: 'Daystar Solar', logo: '/clients/daystar-solar.png' },
 	{ name: 'UR Design', logo: '/clients/ur-design.svg' },
-	{ name: 'Metromale Clinic', logo: null },
-	{ name: 'Zinda Education', logo: null },
-	{ name: 'Proflo Biz Intelligence', logo: null },
-	{ name: 'CloudCam', logo: null },
-	{ name: 'Baseline Studio', logo: null }
+	{ name: 'Metromale Clinic', logo: '/clients/metromale-clinic.png' },
+	// { name: 'Zinda Education', logo: '/clients/zinda-education.svg' },
+	{ name: 'Proflo Biz Intelligence', logo: '/clients/pbis.webp' }
+	// { name: 'CloudCam', logo: '/clients/cloudcam.svg' },
+	// { name: 'Baseline Studio', logo: '/clients/baseline-studio.svg' }
 ];

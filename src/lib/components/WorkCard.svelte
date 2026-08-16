@@ -15,7 +15,7 @@
 			loading={priority ? 'eager' : 'lazy'}
 			fetchpriority={priority ? 'high' : 'auto'}
 			decoding="async"
-			class="size-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.025]" />
+			class="size-full object-cover grayscale-25 transition-transform duration-500 ease-out-expo group-hover:grayscale-0" />
 
 		<div
 			class="absolute bottom-3 left-3 flex items-center gap-2.5 rounded-full border border-line bg-surface/85 px-3.5 py-2 backdrop-blur-md">

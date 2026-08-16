@@ -141,7 +141,7 @@
 					}}
 					class="flex flex-col gap-8">
 					<!-- Honeypot: hidden from people, tempting to bots. -->
-					<div class="absolute -left-[9999px]" aria-hidden="true">
+					<div class="absolute left-[-9999px]" aria-hidden="true">
 						<label>
 							Leave this empty
 							<input type="text" name="company_website" tabindex="-1" autocomplete="off" />
@@ -161,7 +161,7 @@
 											type="radio"
 											name="projectType"
 											value={type.value}
-											class="size-4 accent-[var(--color-violet)]"
+											class="size-4 accent-violet"
 											required />
 										<span class="font-medium">{type.value}</span>
 									</span>
@@ -186,7 +186,7 @@
 												type="radio"
 												name="budget"
 												value={budget}
-												class="size-4 accent-[var(--color-violet)]" />
+												class="size-4 accent-violet" />
 											<span>{budget}</span>
 										</label>
 									{/each}

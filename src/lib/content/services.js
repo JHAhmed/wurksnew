@@ -11,7 +11,7 @@ export const services = [
 		tagline: 'Interfaces that look expensive and behave obviously.',
 		intro:
 			'Design is not decoration applied at the end. It is the decision about what a visitor sees first, what they understand without being told, and what they do next. We make those decisions on purpose, then draw them.',
-		accent: 'violet',
+		accent: 'void',
 		startingAt: '₹15,000',
 		timeline: '1–3 weeks',
 		forWho: [
@@ -56,7 +56,7 @@ export const services = [
 		tagline: 'Fast sites, built properly, that you can actually update.',
 		intro:
 			'A site that takes six seconds to load on a phone has already lost. We build with SvelteKit and ship the least JavaScript we can, so the site stays quick on the connections your customers actually have.',
-		accent: 'void',
+		accent: 'violet',
 		startingAt: '₹15,000',
 		timeline: '2–5 weeks',
 		forWho: [
@@ -101,7 +101,7 @@ export const services = [
 		tagline: 'Software your team runs the business on.',
 		intro:
 			'For when a website is not enough. Dashboards, admin panels, booking systems, member portals, internal tools. Designed for the tenth use rather than the first, because that is where the time actually goes.',
-		accent: 'violet',
+		accent: 'lime',
 		startingAt: '₹1,20,000',
 		timeline: '6–12 weeks',
 		forWho: [
@@ -146,10 +146,10 @@ export const services = [
 		tagline: 'The part most studios disappear after.',
 		intro:
 			'A website is not a delivery. It is an asset. Care plans cover the updates, fixes, monitoring and steady improvements that keep it earning, so you are not hunting for a developer every time something needs changing.',
-		accent: 'lime',
+		accent: 'blush',
 		startingAt: '₹5,000',
 		priceSuffix: '/month',
-		timeline: 'Monthly, cancel anytime',
+		timeline: 'Cancel anytime',
 		forWho: [
 			'Your site works but nobody is looking after it',
 			'You want changes made without a quote every time',

@@ -55,7 +55,10 @@
 
 		<p class="label mt-10">{project.category} · {project.industry}</p>
 
-		<h1 data-reveal {@attach reveal({ y: 18 })} class="mt-6 max-w-4xl text-6xl font-medium">
+		<h1
+			data-reveal
+			{@attach reveal({ y: 18 })}
+			class="mt-6 max-w-4xl text-3xl font-medium md:text-5xl">
 			{project.title}
 		</h1>
 
@@ -128,12 +131,21 @@
 		<div class="shell grid gap-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-16">
 			<h2 class="label md:pt-3">What we did</h2>
 
-			<ol {@attach revealGroup({ y: 20, stagger: 80 })} class="flex max-w-3xl flex-col gap-10">
+			<!--
+				Ghosted display numerals rather than a ruled list with a violet label:
+				/process now draws its steps that way, and the two pages were already
+				close enough to be mistaken for one another.
+			-->
+			<ol {@attach revealGroup({ y: 20, stagger: 80 })} class="flex max-w-3xl flex-col gap-12">
 				{#each project.approach as item, i (item.title)}
-					<li data-reveal class="border-t border-line-strong pt-7">
-						<span class="label text-violet">{String(i + 1).padStart(2, '0')}</span>
-						<h3 class="mt-4 text-2xl font-medium">{item.title}</h3>
-						<p class="mt-4 text-lg text-ink-muted">{item.body}</p>
+					<li data-reveal class="grid gap-3 md:grid-cols-[minmax(0,5rem)_minmax(0,1fr)] md:gap-10">
+						<span class="text-5xl leading-none font-medium text-line-strong tabular-nums">
+							{String(i + 1).padStart(2, '0')}
+						</span>
+						<div>
+							<h3 class="text-2xl font-medium">{item.title}</h3>
+							<p class="mt-4 text-lg text-ink-muted">{item.body}</p>
+						</div>
 					</li>
 				{/each}
 			</ol>
@@ -145,13 +157,13 @@
 		<div class="grid gap-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-16">
 			<h2 class="label md:pt-2">What shipped</h2>
 
-			<ul {@attach revealGroup({ y: 14, stagger: 60 })} class="grid max-w-3xl gap-4 sm:grid-cols-2">
+			<!-- Ruled columns, not cards: the white card grid is doing enough work elsewhere. -->
+			<ul
+				{@attach revealGroup({ y: 14, stagger: 60 })}
+				class="grid max-w-3xl gap-x-14 sm:grid-cols-2">
 				{#each project.delivered as item (item)}
-					<li
-						data-reveal
-						class="flex items-start gap-3 rounded-lg border border-line bg-surface p-5">
-						<span
-							class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+					<li data-reveal class="flex items-start gap-3 border-b border-line py-4">
+						<span class="mt-1 flex size-4 shrink-0 items-center justify-center text-violet">
 							<Check class="size-3" />
 						</span>
 						<span class="text-ink-muted">{item}</span>

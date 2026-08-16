@@ -1,14 +1,18 @@
 <script>
 	import {
+		Band,
 		Button,
 		ClientMark,
 		CtaBand,
 		Marquee,
+		PageHeader,
 		ScrollText,
+		SectionHeading,
 		Seo,
+		Sticker,
 		Testimonials
 	} from '#lib/components';
-	import { reveal, revealGroup } from '#lib/motion';
+	import { countUp, reveal, revealGroup } from '#lib/motion';
 	import { clients, contact, facts, principles, site } from '#lib/content';
 
 	const jsonLd = {
@@ -27,6 +31,10 @@
 		},
 		sameAs: [contact.linkedin]
 	};
+
+	// A little rotation each way so the group reads as laid down by hand rather
+	// than as a grid that happens to be crooked.
+	const tilts = ['-1.1deg', '0.9deg', '0.7deg', '-0.8deg'];
 </script>
 
 <Seo
@@ -34,21 +42,17 @@
 	description="Wurks Studio is a small web design and development studio in Chennai, building fast, considered websites and web apps since {site.founded}."
 	{jsonLd} />
 
-<section class="shell pb-14 md:pb-20">
-	<p class="label">The studio</p>
-	<h1 data-reveal {@attach reveal({ y: 18 })} class="mt-7 max-w-4xl text-5xl font-medium">
-		Small studio. Chennai. Unreasonable about details.
-	</h1>
-	<p
-		data-reveal
-		{@attach reveal({ y: 14, delay: 80 })}
-		class="mt-6 max-w-2xl text-lg text-ink-muted">
-		Wurks Studio designs and builds for the web. We work with a small number of clients at a time,
-		which is the only honest way to give a project the attention it needs.
-	</p>
-</section>
+<PageHeader
+	variant="split"
+	label="The studio"
+	title="Small studio. Chennai. Unreasonable about details."
+	lead="Wurks Studio designs and builds for the web. We work with a small number of clients at a time, which is the only honest way to give a project the attention it needs.">
+	{#snippet aside()}
+		<div><Sticker tone="blush" rotate={-2}>Founded {site.founded}</Sticker></div>
+	{/snippet}
+</PageHeader>
 
-<section class="border-y border-line bg-sunken">
+<Band tone="sunken" size="flush" shell={false}>
 	<div
 		{@attach revealGroup({ y: 16, stagger: 60 })}
 		class="shell grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
@@ -56,14 +60,14 @@
 			<div
 				data-reveal
 				class="flex flex-col gap-2 px-2 py-10 md:items-center md:px-6 md:py-14 md:text-center">
-				<p class="text-4xl font-medium">{fact.value}</p>
+				<p {@attach countUp()} class="text-4xl font-medium tabular-nums">{fact.value}</p>
 				<p class="text-sm text-ink-muted">{fact.label}</p>
 			</div>
 		{/each}
 	</div>
-</section>
+</Band>
 
-<section class="shell band">
+<Band tone="paper">
 	<div class="grid gap-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-16">
 		<h2 class="label md:pt-2">Why we exist</h2>
 
@@ -85,46 +89,53 @@
 			</p>
 		</div>
 	</div>
-</section>
+</Band>
 
-<section class="band border-y border-line bg-sunken">
-	<div class="shell">
-		<p class="label">What we hold to</p>
-		<div {@attach revealGroup({ y: 18, stagger: 70 })} class="mt-10 grid gap-4 md:grid-cols-2">
-			{#each principles as principle (principle.title)}
-				<div data-reveal class="rounded-xl border border-line bg-surface p-7 md:p-9">
-					<h3 class="text-2xl font-medium">{principle.title}</h3>
-					<p class="mt-4 text-lg text-ink-muted">{principle.body}</p>
-				</div>
-			{/each}
-		</div>
+<!--
+	The same `principles` array renders on /process as a ruled list. Here it is
+	sticker cards, so the two pages never resolve into the same picture.
+-->
+<Band tone="sunken">
+	<p class="label">What we hold to</p>
+	<div
+		{@attach revealGroup({ y: 20, stagger: 80 })}
+		class="mt-12 grid gap-6 md:grid-cols-2 md:gap-7">
+		{#each principles as principle, i (principle.title)}
+			<div data-reveal class="card-sticker p-7 md:p-9" style:--tilt={tilts[i % tilts.length]}>
+				<h2 class="text-2xl font-medium">{principle.title}</h2>
+				<p class="mt-4 text-lg text-ink-muted">{principle.body}</p>
+			</div>
+		{/each}
 	</div>
-</section>
+</Band>
 
-<section class="shell band">
-	<ScrollText class="max-w-5xl text-4xl leading-[1.28] font-medium tracking-tight text-balance">
+<!-- Dark punctuation: the one moment on this page that stops the page being paper. -->
+<Band tone="void">
+	<p class="label text-void-muted">In principle</p>
+	<ScrollText
+		class="mt-8 max-w-5xl text-4xl leading-[1.28] font-medium tracking-tight text-balance">
 		Good design isn't decoration. It isn't emptiness either. It's the decision about what deserves
 		attention, made on purpose, by someone who cares whether it works.
 	</ScrollText>
-</section>
+</Band>
 
-<section class="border-y border-line bg-sunken py-8 md:py-10">
+<Band tone="paper" size="sm" shell={false} border="bottom">
 	<p class="label shell mb-7">Studios and businesses we've worked with</p>
 	<Marquee items={clients}>
 		{#snippet entry(client)}
 			<ClientMark {client} />
 		{/snippet}
 	</Marquee>
-</section>
+</Band>
 
-<section class="shell band">
-	<p class="label">In their words</p>
-	<div class="mt-10"><Testimonials /></div>
+<Band tone="sunken">
+	<SectionHeading label="In their words" title="What it's like to work with us." />
+	<div class="mt-12"><Testimonials /></div>
 
 	<div data-reveal {@attach reveal({ y: 12 })} class="mt-12 flex flex-wrap gap-3">
 		<Button href="/work" variant="outline" arrow>See the work</Button>
 		<Button href="/contact" variant="ghost">Contact the studio</Button>
 	</div>
-</section>
+</Band>
 
 <CtaBand />

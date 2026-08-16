@@ -286,6 +286,76 @@
 	}
 
 	/*
+	 * --- Card treatments ---
+	 *
+	 * A list of short titled blocks appears on nearly every page (principles,
+	 * deliverables, what shipped, services). Rendering them all as the same white
+	 * rounded card is most of why the pages stopped being distinguishable, so
+	 * there are now three deliberately different ways to draw one. The plain
+	 * white card, written inline, remains the fourth. Pick a different one than
+	 * the neighbouring page uses.
+	 */
+
+	/*
+	 * Hard-edged and slightly tilted, borrowing the language of the WorkStack
+	 * cards and the Sticker badges. `rotate` is its own property rather than part
+	 * of a transform, so the per-card tilt and the hover nudge don't overwrite
+	 * each other.
+	 */
+	.card-sticker {
+		border: 2px solid var(--color-ink);
+		border-radius: var(--radius-lg);
+		background-color: var(--color-surface);
+		box-shadow: 5px 5px 0 var(--color-ink);
+		rotate: var(--tilt, 0deg);
+		transition:
+			box-shadow 240ms var(--ease-out-expo),
+			translate 240ms var(--ease-out-expo),
+			rotate 240ms var(--ease-out-expo);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.card-sticker:hover {
+			translate: -3px -3px;
+			rotate: 0deg;
+			box-shadow: 10px 10px 0 var(--color-violet);
+		}
+	}
+
+	/*
+	 * Hover flood. A pseudo-element wipes the accent colour up over the card
+	 * instead of cross-fading a background, which keeps the whole effect on the
+	 * compositor. It sits at z-index -1, which paints above the element's own
+	 * background but still below its text — so the card needs `--rest` for its
+	 * resting ground rather than a background utility, and `isolation` to keep
+	 * the negative index from escaping behind the section.
+	 */
+	.flood {
+		position: relative;
+		isolation: isolate;
+		background-color: var(--rest, var(--color-surface));
+		transition: color 240ms var(--ease-out-expo);
+	}
+
+	.flood::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: var(--flood, var(--color-violet));
+		transform: scaleY(0);
+		transform-origin: bottom;
+		transition: transform 520ms var(--ease-out-expo);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.flood:hover::before {
+			transform: scaleY(1);
+		}
+	}
+
+	/*
 	 * The focus pattern: hovering one child recedes its siblings. Carried over
 	 * from the old testimonials and generalised. Pure CSS, so the transitions are
 	 * interruptible and it costs no JavaScript — and it stays off on touch, where
