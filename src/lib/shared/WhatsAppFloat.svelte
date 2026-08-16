@@ -30,5 +30,5 @@
 		'transition-[opacity,transform,background-color,color] duration-300 ease-out-expo hover:bg-whatsapp hover:text-white active:scale-[0.95] md:right-6 md:bottom-6',
 		shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
 	]}>
-	<WhatsappLogo class="size-7" />
+	<WhatsappLogo class="size-6" />
 </a>

@@ -164,7 +164,7 @@
 					>M<span
 						data-expander
 						style="--o-size: 0.78em; --o-stretch: 2.1em"
-						class="mx-[0.02em] inline-block h-[0.72em] w-(--o-size) rounded-full border-[0.085em] border-current align-baseline"
+						class="mx-[0.02em] inline-block h-[0.72em] w-(--o-size) rounded-full border-[0.090em] border-current align-baseline"
 					></span
 					>DERN</span>
 				<Sparkle
@@ -180,7 +180,7 @@
 
 		<span class="block overflow-hidden pb-[0.08em]">
 			<span data-line data-reveal class="block" aria-hidden="true">
-				REDEFINING <span class="font-normal italic"><span data-scramble>DIGITAL</span></span> SOLUTIONS
+				REDEFINING <br class="sm:hidden" /><span class="font-normal italic"><span data-scramble>DIGITAL</span></span> SOLUTIONS
 			</span>
 		</span>
 	</h1>
