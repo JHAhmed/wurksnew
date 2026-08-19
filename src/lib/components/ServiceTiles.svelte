@@ -10,6 +10,11 @@
 	 * with both. What keeps them from reading as plain is the oversized numeral
 	 * clipped by the card edge and the ink wipe on hover, neither of which spends
 	 * a hue to do its job.
+	 *
+	 * No price here either. A visitor this far up the page has not seen the work
+	 * yet, and a starting figure read before the case studies sets their idea of
+	 * what the studio is. The timeline stays, and the note under the grid sends
+	 * anyone who wants numbers to /pricing.
 	 */
 	let { services = [] } = $props();
 </script>
@@ -41,20 +46,10 @@
 
 			<div
 				class="relative mt-8 flex items-end justify-between gap-6 border-t border-line pt-5 transition-colors duration-300 ease-out-expo group-hover:border-white/20 md:mt-10">
-				<div>
-					<p
-						class="text-sm text-ink transition-colors duration-300 ease-out-expo group-hover:text-paper">
-						<span
-							class="text-ink-soft transition-colors duration-300 ease-out-expo group-hover:text-paper/70">
-							From
-						</span>
-						<span class="font-medium">{service.startingAt}{service.priceSuffix ?? ''}</span>
-					</p>
-					<p
-						class="mt-1 text-sm text-ink-soft transition-colors duration-300 ease-out-expo group-hover:text-paper/75">
-						{service.timeline}
-					</p>
-				</div>
+				<p
+					class="text-sm text-ink-soft transition-colors duration-300 ease-out-expo group-hover:text-paper/75">
+					{service.timeline}
+				</p>
 
 				<span
 					class="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-[border-color,color,transform] duration-300 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-paper group-hover:text-paper">

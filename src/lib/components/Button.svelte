@@ -42,7 +42,7 @@
 	{@render children?.()}
 	{#if arrow}
 		<ArrowUpRight
-			class="size-[1em] transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+			class="size-[1em] transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 	{/if}
 	{#if badge}
 		<span

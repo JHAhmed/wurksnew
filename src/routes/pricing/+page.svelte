@@ -1,7 +1,7 @@
 <script>
 	import { Accordion, Button, CtaBand, Seo, Sticker } from '#lib/components';
 	import { reveal, revealGroup } from '#lib/motion';
-	import { carePlan, faqs, priceFactors, tiers } from '#lib/content';
+	import { carePlan, faqs, internationalNote, priceFactors, tiers } from '#lib/content';
 	import { faqSchema } from '#lib/seo';
 	import Check from '~icons/ph/check-bold';
 
@@ -13,7 +13,7 @@
 
 <Seo
 	title="Pricing"
-	description="What a website costs at Wurks Studio: landing pages from ₹15,000, business websites from ₹45,000, web apps from ₹1,20,000, care plans from ₹5,000 a month."
+	description="What a website costs at Wurks Studio. Starting points for landing pages, business websites, web apps and care plans, and what moves the final number."
 	{jsonLd} />
 
 <section class="shell pb-14 md:pb-20">
@@ -110,7 +110,7 @@
 
 		<div class="flex shrink-0 flex-col items-start gap-4 md:items-end">
 			<div class="md:text-right">
-				<p class="label">From</p>
+				<p class="label text-left">From</p>
 				<p class="mt-2 flex items-baseline gap-1">
 					<span class="text-4xl font-medium tracking-tight tabular-nums"
 						>{carePlan.startingAt}</span>
@@ -120,6 +120,13 @@
 			<Button href="/contact" variant="outline" arrow>Ask about care plans</Button>
 		</div>
 	</div>
+
+	<p
+		data-reveal
+		{@attach reveal({ y: 12, delay: 80 })}
+		class="mt-8 max-w-3xl text-sm text-ink-soft">
+		{internationalNote}
+	</p>
 </section>
 
 <section class="band border-y border-line bg-sunken">

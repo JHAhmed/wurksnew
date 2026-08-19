@@ -3,5 +3,5 @@ export { projects, categories, featuredProjects, getProject, getNextProject } fr
 export { services, getService } from './services.js';
 export { testimonials } from './testimonials.js';
 export { steps, principles } from './process.js';
-export { tiers, carePlan, priceFactors } from './pricing.js';
+export { tiers, carePlan, internationalNote, priceFactors } from './pricing.js';
 export { faqs } from './faqs.js';

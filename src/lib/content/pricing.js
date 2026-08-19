@@ -1,16 +1,15 @@
 /**
  * Starting-from pricing.
  *
- * NOTE: only two of these anchors carry over from the previous site and are
- * known to be real: the ₹15,000 landing page and the ₹5,000/month care plan.
- * The website and web-app figures are placeholders shaped to be plausible for
- * the scope described. Confirm or replace them before this page goes live.
+ * These are the confirmed floors. They have to stay in step with `startingAt`
+ * on the matching service in services.js, which is what the service pages read
+ * from, and with the USD line below.
  */
 export const tiers = [
 	{
 		id: 'landing',
 		name: 'Landing page',
-		startingAt: '₹15,000',
+		startingAt: '₹30,000',
 		timeline: '1–2 weeks',
 		description:
 			'One page that does one job. For launches, campaigns, portfolios and businesses that need a credible presence quickly.',
@@ -26,7 +25,7 @@ export const tiers = [
 	{
 		id: 'website',
 		name: 'Business website',
-		startingAt: '₹45,000',
+		startingAt: '₹60,000',
 		timeline: '3–5 weeks',
 		description:
 			'A full site with room to grow. Several pages, editable content, and a considered path to enquiry.',
@@ -61,7 +60,7 @@ export const tiers = [
 
 export const carePlan = {
 	name: 'Care plan',
-	startingAt: '₹5,000',
+	startingAt: '₹6,000',
 	suffix: '/month',
 	description:
 		'Ongoing updates, monitoring and improvements once you are live. Optional on every project, cancel any time.',
@@ -72,6 +71,17 @@ export const carePlan = {
 		'Plain-language monthly report'
 	]
 };
+
+/**
+ * The same starting points in USD, for prospects outside India.
+ *
+ * Deliberately the same money rather than an international premium: this line
+ * sits directly beneath the rupee figures, so anyone who converts one into the
+ * other finds them agreeing. Rounded up from roughly ₹88 to the dollar, and
+ * worth revisiting if the rate moves far.
+ */
+export const internationalNote =
+	'Working with us from outside India? Landing pages start at $350, business websites at $700, web apps at $1,500. Quoted and invoiced in USD.';
 
 /** What actually moves a quote up or down, stated so nobody has to guess. */
 export const priceFactors = [

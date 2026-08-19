@@ -1,7 +1,7 @@
 export const faqs = [
 	{
 		q: 'How much does a website actually cost?',
-		a: 'Landing pages start at ₹15,000, full business websites at around ₹45,000, and web apps at ₹1,20,000. The final figure depends on scope. The pricing page lists exactly what moves it.'
+		a: 'Landing pages start at ₹30,000, full business websites at around ₹60,000, and web apps at ₹1,20,000. The final figure depends on scope. The pricing page lists exactly what moves it.'
 	},
 	{
 		q: 'How long will it take?',
@@ -9,7 +9,7 @@ export const faqs = [
 	},
 	{
 		q: 'Do you work with clients outside Chennai?',
-		a: 'Yes. We are based in Chennai and work with clients across India and abroad, including the UK. Everything runs over calls, WhatsApp and a shared staging link.'
+		a: 'Yes. We are based in Chennai and work with clients across India and abroad, including the US and UK. Everything runs over calls, WhatsApp and a shared staging link.'
 	},
 	{
 		q: 'What do you need from me to start?',

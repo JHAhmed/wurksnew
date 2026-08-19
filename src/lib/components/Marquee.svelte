@@ -108,12 +108,12 @@
 {#snippet pass(hidden)}
 	<ul
 		data-lane
-		class="flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16"
+		class="flex shrink-0 items-center gap-12 pr-10 md:gap-24 md:pr-16"
 		aria-hidden={hidden ? 'true' : undefined}>
 		{#each items as item (keyOf(item))}
 			<li
 				class={[
-					'flex items-center gap-10 text-lg font-medium whitespace-nowrap md:gap-16',
+					'flex items-center gap-10 text-lg font-medium whitespace-nowrap md:gap-24',
 					palette.text
 				]}>
 				{#if entry}

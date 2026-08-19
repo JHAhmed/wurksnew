@@ -76,7 +76,7 @@
 			alt={project.imageAlt}
 			fetchpriority="high"
 			decoding="async"
-			class="aspect-[16/10] w-full rounded-xl border border-line object-cover" />
+			class="aspect-16/10 w-full rounded-xl border border-line object-cover" />
 	</div>
 
 	<!-- Facts bar: the details a prospective client scans for before reading. -->

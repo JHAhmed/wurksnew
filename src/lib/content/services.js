@@ -12,7 +12,7 @@ export const services = [
 		intro:
 			'Design is not decoration applied at the end. It is the decision about what a visitor sees first, what they understand without being told, and what they do next. We make those decisions on purpose, then draw them.',
 		accent: 'void',
-		startingAt: '₹15,000',
+		startingAt: '₹30,000',
 		timeline: '1–3 weeks',
 		forWho: [
 			'You have a business that looks smaller online than it is',
@@ -57,7 +57,7 @@ export const services = [
 		intro:
 			'A site that takes six seconds to load on a phone has already lost. We build with SvelteKit and ship the least JavaScript we can, so the site stays quick on the connections your customers actually have.',
 		accent: 'violet',
-		startingAt: '₹15,000',
+		startingAt: '₹60,000',
 		timeline: '2–5 weeks',
 		forWho: [
 			'Your current site is slow and you can feel it costing you',
@@ -147,7 +147,7 @@ export const services = [
 		intro:
 			'A website is not a delivery. It is an asset. Care plans cover the updates, fixes, monitoring and steady improvements that keep it earning, so you are not hunting for a developer every time something needs changing.',
 		accent: 'blush',
-		startingAt: '₹5,000',
+		startingAt: '₹6,000',
 		priceSuffix: '/month',
 		timeline: 'Cancel anytime',
 		forWho: [

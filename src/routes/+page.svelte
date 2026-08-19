@@ -40,7 +40,7 @@
 </script>
 
 <Seo
-	description="Wurks Studio is a minimalist web design and development studio in Chennai. We build fast, considered websites and web apps. From ₹15,000. See our work."
+	description="Wurks Studio is a minimalist web design and development studio in Chennai. We build fast, considered websites and web apps that don't look like templates."
 	{jsonLd} />
 
 <Hero />
@@ -84,6 +84,14 @@
 	<div class="mt-14">
 		<ServiceTiles {services} />
 	</div>
+
+	<p data-reveal {@attach reveal({ y: 12, delay: 120 })} class="mt-8 max-w-2xl text-ink-muted">
+		Every project gets a fixed quote after one conversation. Starting points are on the <a
+			href="/pricing"
+			class="font-medium text-ink underline underline-offset-4 transition-colors duration-200 ease-out-expo hover:text-violet"
+			>pricing page</a
+		>.
+	</p>
 </Band>
 
 <!-- Philosophy: the scroll-scrubbed statement. -->

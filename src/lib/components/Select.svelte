@@ -38,7 +38,7 @@
 		<Select.Portal>
 			<Select.Content
 				sideOffset={8}
-				class="z-50 max-h-72 w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border border-line-strong bg-surface p-1.5 shadow-float outline-none data-[state=closed]:animate-[select-out_120ms_ease-out] data-[state=open]:animate-[select-in_200ms_var(--ease-out-expo)]">
+				class="z-50 max-h-72 w-(--bits-select-anchor-width) overflow-hidden rounded-md border border-line-strong bg-surface p-1.5 shadow-float outline-none data-[state=closed]:animate-[select-out_120ms_ease-out] data-[state=open]:animate-[select-in_200ms_var(--ease-out-expo)]">
 				<Select.Viewport>
 					{#each items as item (item.value)}
 						<Select.Item

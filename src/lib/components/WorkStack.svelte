@@ -87,7 +87,7 @@
 			<a
 				data-card-inner
 				href="/work/{project.slug}"
-				class="group block origin-top rounded-2xl border-2 border-ink bg-surface p-4 shadow-[6px_6px_0_var(--color-ink)] transition-[box-shadow,translate] duration-200 ease-out-expo hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[10px_10px_0_var(--color-violet)] md:p-6">
+				class="group block origin-top rounded-2xl border-2 border-ink bg-surface p-4 shadow-[6px_6px_0_var(--color-ink)] transition-[box-shadow,translate] duration-200 ease-out-expo hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[10px_10px_0_var(--color-violet)] md:p-6">
 				<div
 					class="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:gap-10">
 					<div class="relative overflow-hidden rounded-xl border-2 border-ink bg-sunken">
@@ -96,7 +96,7 @@
 							alt={project.imageAlt}
 							loading={i === 0 ? 'eager' : 'lazy'}
 							decoding="async"
-							class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]" />
+							class="aspect-16/10 w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.05] group-hover:grayscale-0" />
 
 						{#if project.flagship}
 							<span
@@ -134,7 +134,7 @@
 							class="mt-1 inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-medium transition-[background-color,color] duration-200 ease-out-expo group-hover:bg-ink group-hover:text-paper">
 							Read the case study
 							<ArrowUpRight
-								class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+								class="size-3.5 transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 						</span>
 					</div>
 				</div>

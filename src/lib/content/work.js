@@ -176,7 +176,7 @@ export const projects = [
 		summary: 'A rebuilt website tuned around one job: turning visitors into qualified leads.',
 		excerpt:
 			'Solar is a considered purchase with a long decision window. The site’s job was to answer questions in order, and make the enquiry the obvious next step.',
-		image: '/work/daystar.webp',
+		image: '/work/daystar-solar.webp',
 		imageAlt: 'The Daystar Solar website homepage',
 		link: 'https://daystarsolar.co.in/',
 		linkLabel: 'View live site',
