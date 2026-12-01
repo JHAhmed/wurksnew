@@ -6,6 +6,7 @@
 		CtaBand,
 		Marquee,
 		PageHeader,
+		ProductPanels,
 		ScrollText,
 		SectionHeading,
 		Seo,
@@ -13,7 +14,7 @@
 		Testimonials
 	} from '#lib/components';
 	import { countUp, reveal, revealGroup } from '#lib/motion';
-	import { clients, contact, facts, principles, site } from '#lib/content';
+	import { clients, contact, facts, principles, products, site } from '#lib/content';
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -92,10 +93,22 @@
 </Band>
 
 <!--
+	The studio's own products. Deliberately not on /work: those are client case
+	studies, and these have no client. `id` is the target of the footer link.
+-->
+<Band tone="sunken" id="products" class="scroll-mt-24">
+	<SectionHeading
+		label="Made in the studio"
+		title="Things we built because we wanted them to exist."
+		lead="Not client work. Two small products we designed, built and still look after ourselves. Both free." />
+	<div class="mt-12"><ProductPanels {products} /></div>
+</Band>
+
+<!--
 	The same `principles` array renders on /process as a ruled list. Here it is
 	sticker cards, so the two pages never resolve into the same picture.
 -->
-<Band tone="sunken">
+<Band tone="paper">
 	<p class="label">What we hold to</p>
 	<div
 		{@attach revealGroup({ y: 20, stagger: 80 })}

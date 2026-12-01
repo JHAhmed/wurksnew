@@ -24,7 +24,14 @@ export function initSmoothScroll() {
 		wheelMultiplier: 1.05,
 		smoothWheel: true,
 		syncTouch: false,
-		anchors: { offset: -96 }
+		/*
+		 * No offset here. Lenis already subtracts the target's own CSS
+		 * `scroll-margin-top`, so an offset on top of it doubled the gap (a
+		 * `scroll-mt-32` target landed 224px down instead of 128px). The margin
+		 * on the target is the one source of truth, and it is also what the
+		 * browser honours when SvelteKit jumps to a hash on another page.
+		 */
+		anchors: true
 	});
 
 	instance = lenis;

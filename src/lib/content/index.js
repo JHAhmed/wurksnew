@@ -5,3 +5,4 @@ export { testimonials } from './testimonials.js';
 export { steps, principles } from './process.js';
 export { tiers, carePlan, internationalNote, priceFactors } from './pricing.js';
 export { faqs } from './faqs.js';
+export { products } from './products.js';

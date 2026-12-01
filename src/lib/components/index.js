@@ -7,6 +7,7 @@ export { default as Hero } from './Hero.svelte';
 export { default as Marquee } from './Marquee.svelte';
 export { default as PageHeader } from './PageHeader.svelte';
 export { default as ProcessTimeline } from './ProcessTimeline.svelte';
+export { default as ProductPanels } from './ProductPanels.svelte';
 export { default as ServiceIndex } from './ServiceIndex.svelte';
 export { default as ServiceTiles } from './ServiceTiles.svelte';
 export { default as ScrollText } from './ScrollText.svelte';

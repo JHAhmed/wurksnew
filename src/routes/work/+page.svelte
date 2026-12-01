@@ -61,6 +61,16 @@
 	{:else}
 		<p class="py-16 text-center text-lg text-ink-muted">Nothing in this category yet.</p>
 	{/if}
+
+	<!-- The studio's own products live on /studio, kept out of the client case studies. -->
+	<p class="mt-20 border-t border-line pt-8 text-lg text-ink-muted md:mt-28">
+		Everything above was built for a client. For the things we make for ourselves,
+		<a
+			href="/studio#products"
+			class="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-200 ease-out-expo hover:decoration-ink"
+			>see Unicarus and Stucky Notes</a
+		>.
+	</p>
 </section>
 
 <CtaBand

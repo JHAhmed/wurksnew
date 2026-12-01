@@ -1,3 +1,5 @@
+import { products } from './products.js';
+
 export const site = {
 	name: 'Wurks Studio',
 	// www is the canonical host: it is what the DNS actually serves and what
@@ -35,7 +37,20 @@ export const nav = [
 	{ name: 'Services', href: '/services' },
 	{ name: 'Process', href: '/process' },
 	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Studio', href: '/studio' }
+	{
+		name: 'Studio',
+		href: '/studio',
+		// Rendered as a dropdown under the Studio link. The product entries are
+		// built from products.js so the anchors always match the ids on /studio.
+		children: [
+			{ name: 'The studio', note: 'Who we are and how we work', href: '/studio' },
+			...products.map((p) => ({
+				name: p.name,
+				note: p.navNote,
+				href: `/studio#${p.slug}`
+			}))
+		]
+	}
 ];
 
 export const footerNav = [
@@ -45,6 +60,7 @@ export const footerNav = [
 			{ name: 'About', href: '/studio' },
 			{ name: 'Process', href: '/process' },
 			{ name: 'Pricing', href: '/pricing' },
+			{ name: 'Our products', href: '/studio#products' },
 			{ name: 'Contact', href: '/contact' }
 		]
 	},

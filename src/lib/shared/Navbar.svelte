@@ -5,11 +5,61 @@
 	import { nav } from '#lib/content';
 	import logo from '#lib/assets/logo.svg';
 	import Button from '#lib/components/Button.svelte';
+	import CaretDown from '~icons/ph/caret-down-bold';
 	import List from '~icons/ph/list-bold';
 	import X from '~icons/ph/x-bold';
 
 	let scrollY = $state(0);
 	let menuOpen = $state(false);
+
+	/**
+	 * Which desktop dropdown is open, by its parent's href. Only Studio has one
+	 * today, but keying by href keeps a second from needing new state.
+	 */
+	let dropdown = $state(/** @type {string | null} */ (null));
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let closeTimer;
+
+	function openDropdown(href) {
+		clearTimeout(closeTimer);
+		dropdown = href;
+	}
+
+	/**
+	 * A short grace period on pointer exit, so a slightly diagonal move from the
+	 * link down into the panel doesn't snap it shut on the way.
+	 */
+	function closeDropdownSoon() {
+		clearTimeout(closeTimer);
+		closeTimer = setTimeout(() => (dropdown = null), 140);
+	}
+
+	function closeDropdown() {
+		clearTimeout(closeTimer);
+		dropdown = null;
+	}
+
+	/** Close only once focus has left the item and its panel entirely. */
+	function onFocusOut(event) {
+		if (!event.currentTarget.contains(event.relatedTarget)) closeDropdown();
+	}
+
+	/**
+	 * Escape closes and returns focus to the parent link. Focus moves first:
+	 * focusing the link fires `focusin`, which would reopen a panel closed before
+	 * it. ArrowDown reopens it again from the link, since focus alone won't once
+	 * it is already sitting there.
+	 */
+	function onDropdownKeydown(event, href) {
+		const parent = event.currentTarget.querySelector('a');
+		if (event.key === 'Escape' && dropdown) {
+			parent?.focus();
+			closeDropdown();
+		} else if (event.key === 'ArrowDown' && event.target === parent) {
+			event.preventDefault();
+			openDropdown(href);
+		}
+	}
 
 	/** @type {HTMLElement | null} */
 	let listEl = $state(null);
@@ -41,10 +91,14 @@
 		else indicator = { x: 0, w: 0, shown: false };
 	}
 
-	// Re-settle when the route changes, because the active link has moved.
+	// Re-settle when the route changes, because the active link has moved. The
+	// hash counts too: picking a product from the dropdown while already on
+	// /studio only changes the hash, and the panel should still close.
 	$effect(() => {
 		void pathname;
+		void page.url.hash;
 		settle();
+		closeDropdown();
 	});
 </script>
 
@@ -85,19 +139,82 @@
 
 			{#each nav as link (link.href)}
 				{@const active = isActive(link.href)}
-				<li class="relative">
+				{@const open = dropdown === link.href}
+				<!--
+					Items with children open on hover and on keyboard focus. The parent
+					stays an ordinary link to its page, so a tap on a touch screen (no
+					hover) just navigates, and everything in the panel is also on that page.
+				-->
+				<!--
+					The listeners only catch events bubbling up from the link and the panel
+					links inside, both of which are real, focusable anchors.
+				-->
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+				<li
+					class="relative"
+					onpointerenter={link.children ? () => openDropdown(link.href) : undefined}
+					onpointerleave={link.children ? closeDropdownSoon : undefined}
+					onfocusin={link.children ? () => openDropdown(link.href) : undefined}
+					onfocusout={link.children ? onFocusOut : undefined}
+					onkeydown={link.children ? (e) => onDropdownKeydown(e, link.href) : undefined}>
 					<a
 						href={link.href}
 						aria-current={active ? 'page' : undefined}
+						aria-controls={link.children ? `nav-panel-${link.name}` : undefined}
+						aria-expanded={link.children ? open : undefined}
 						onpointerenter={(e) => moveTo(e.currentTarget)}
 						onfocus={(e) => moveTo(e.currentTarget)}
 						onblur={settle}
 						class={[
-							'block rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ease-out-expo',
-							active ? 'text-ink' : 'text-ink-muted hover:text-ink'
+							'flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ease-out-expo',
+							active || open ? 'text-ink' : 'text-ink-muted hover:text-ink'
 						]}>
 						{link.name}
+						{#if link.children}
+							<CaretDown
+								aria-hidden="true"
+								class={[
+									'size-3 transition-transform duration-250 ease-out-expo',
+									open && 'rotate-180'
+								]} />
+						{/if}
 					</a>
+
+					{#if link.children}
+						<!--
+							The top padding, not a margin, makes the gap: it keeps the pointer
+							inside the <li> while it crosses from the link to the panel. Kept in
+							the DOM and hidden with `invisible`, which also takes the links out
+							of the tab order until focus on the parent opens it.
+
+							The panel is opaque on purpose. The nav pill's backdrop-filter makes
+							it a backdrop root, so a blur on anything inside it can't see the
+							page behind, and a translucent panel let headings show through.
+						-->
+						<div
+							id="nav-panel-{link.name}"
+							class={[
+								'absolute top-full left-1/2 w-72 -translate-x-1/2 pt-3 transition-[opacity,translate,visibility] duration-200 ease-out-expo',
+								open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
+							]}>
+							<ul class="rounded-2xl border border-line bg-surface p-1.5 shadow-float">
+								{#each link.children as child (child.href)}
+									<li>
+										<a
+											href={child.href}
+											onclick={closeDropdown}
+											class="group/item block rounded-xl px-4 py-3 transition-colors duration-200 ease-out-expo hover:bg-sunken focus-visible:bg-sunken">
+											<span class="block text-sm font-medium text-ink">{child.name}</span>
+											<span
+												class="mt-0.5 block text-sm text-ink-soft transition-colors duration-200 ease-out-expo group-hover/item:text-ink-muted">
+												{child.note}
+											</span>
+										</a>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -155,6 +272,23 @@
 							]}>
 							{link.name}
 						</a>
+
+						<!-- The parent row already links to the page, so only the deeper links nest. -->
+						{#if link.children}
+							<ul class="mb-1 ml-4 flex flex-col border-l border-line pl-2">
+								{#each link.children.filter((c) => c.href !== link.href) as child (child.href)}
+									<li>
+										<a
+											href={child.href}
+											onclick={() => (menuOpen = false)}
+											class="block rounded-xl px-4 py-2.5 transition-colors duration-200 ease-out-expo active:bg-sunken">
+											<span class="block font-medium text-ink">{child.name}</span>
+											<span class="block text-sm text-ink-soft">{child.note}</span>
+										</a>
+									</li>
+								{/each}
+							</ul>
+						{/if}
 					</li>
 				{/each}
 			</ul>
